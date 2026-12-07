@@ -48,3 +48,13 @@ Object.assign(window.SEV_CONTENT.en.ui, { endT: 'Five rounds done', endText: 'Th
 
 Object.assign(window.SEV_CONTENT.he.ui, { gT: 'מה הכפתורים עושים', gSpinT: 'סובבים', gSpinD: 'לחצו כדי לסובב את הסביבון. כשהוא נעצר, תקבלו אות.', gEditT: 'שחקנים', gEditD: 'להוסיף או להסיר שחקנים, או להתחיל משחק חדש.', gShareT: 'שיתוף', gShareD: 'לשלוח לחברים קישור למשחק.', gMuteT: 'צליל', gMuteD: 'להפעיל או להשתיק את הצלילים.' });
 Object.assign(window.SEV_CONTENT.en.ui, { gT: 'What the buttons do', gSpinT: 'Spin', gSpinD: 'Tap to spin the dreidel. When it stops, you get a letter.', gEditT: 'Players', gEditD: 'Add or remove players, or start a new game.', gShareT: 'Share', gShareD: 'Send friends a link to the game.', gMuteT: 'Sound', gMuteD: 'Turn the sounds on or off.' });
+/* ---- questions go straight to the partner: stage 1 is now "about the other" ---- */
+(() => {
+  const C = window.SEV_CONTENT;
+  [['he', 'ספרו על השני', 'ספרו משהו על השותף שלכם', 'התור של {a}: ספרו משהו על {b}', ['ספרו משהו שאתם אוהבים ב{b}', 'ספרו על רגע מצחיק שהיה לכם עם {b}', 'ספרו משהו ש{b} טוב בו, ושאולי לא כולם יודעים', 'ספרו על פעם ש{b} עזר לכם', 'ספרו משהו קטן ש{b} עושה שמשמח אתכם', 'ספרו מה הייתם נותנים ל{b} במתנה, ולמה', 'ספרו על מקום או רגע שמזכיר לכם את {b}', 'ספרו מה {b} עושה הכי טוב לדעתכם']],
+   ['en', 'About each other', 'Say something about your partner', '{a}, your turn: tell something about {b}', ['Tell something you like about {b}', 'Tell about a funny moment you had with {b}', 'Tell something {b} is great at that not everyone knows', 'Tell about a time {b} helped you', 'Tell about a small thing {b} does that makes you happy', 'Tell what you would give {b} as a gift, and why', 'Tell about a place or moment that reminds you of {b}', 'Tell what you think {b} does best']]].forEach(([l, name, blurb, lead, qs]) => {
+    const st = C[l].stages; st.unshift(st.splice(1, 1)[0]);
+    const p = st[0]; p.name = name; p.blurb = blurb; p.lead = lead;
+    p.q = qs.concat(p.q.filter(q => q.includes('{b}')));
+  });
+})();
