@@ -230,5 +230,4 @@ html[dir=rtl] .track{direction:rtl}
 .guide i svg{width:20px;height:20px}
 .guide b{display:block;font:600 14px/1.3 var(--sans);color:var(--cream,#fff)}
 .guide span{display:block;font:400 12.5px/1.4 var(--sans);opacity:.8}
-#music.on{color:var(--gold);border-color:var(--gold)}
 @media (max-width:480px){.bar{gap:6px}.bar .icon{width:42px}.bar .ghost{padding:0 10px}#spin{min-width:0;flex:1;padding:0 10px}}
