@@ -232,3 +232,50 @@ html[dir=rtl] .track{direction:rtl}
 .guide span{display:block;font:400 12.5px/1.4 var(--sans);opacity:.8}
 @media (max-width:480px){.bar{gap:6px}.bar .icon{width:42px}.bar .ghost{padding:0 10px}#spin{min-width:0;flex:1;padding:0 10px}}
 #stages,#steps,#hudd{display:none!important}
+
+/* ================= art direction pass: a printed-poster feel =================
+   Borrowed from the sibling projects: the youth attendance app (Karantina poster type, paper, hard offset shadows, wheat and red),
+   the Rezin site (serif for reading) and the escape room (night blue and gold). Karantina speaks loudly (titles, buttons),
+   Frank Ruhl Libre carries the question and the letters, Rubik is for the small print. */
+:root{--display:Karantina,'Frank Ruhl Libre',Rubik,sans-serif;--paper:#f4efe6;--paper2:#eae3d5;--ink2:#141414;--red:#e8452c;--wheat:#e9b949;--gold-deep:#a8620f}
+h1,h2,#turn,.goldtext{font-family:var(--display)!important;font-weight:700!important;letter-spacing:.01em}
+#turn{font-size:clamp(40px,12vw,64px);line-height:.92;text-shadow:0 3px 0 rgba(0,0,20,.6),0 10px 28px rgba(0,0,30,.6)}
+.box h2.goldtext{font-size:clamp(46px,14vw,66px);line-height:.9}
+.eyebrow{font:600 12px/1 var(--sans)!important;letter-spacing:.3em;text-transform:uppercase;color:var(--wheat)!important}
+.sec{font:600 12px/1 var(--sans)!important;letter-spacing:.24em;color:var(--wheat)!important}
+.chip,#hudt{font-family:var(--sans);font-weight:600;letter-spacing:.04em}
+
+/* buttons: stickers. Flat colour, a hard offset shadow, the label in poster type */
+.btn{font-family:var(--display);font-weight:700;font-size:23px;letter-spacing:.02em;border-radius:14px;min-height:52px;padding-top:2px}
+.btn.gold{color:#1b0f00;text-shadow:none;background:linear-gradient(180deg,#ffd873,#f0b434);
+  box-shadow:3px 4px 0 var(--gold-deep),0 14px 30px rgba(255,150,40,.3),inset 0 1.5px 0 rgba(255,255,255,.65)}
+.btn.gold::before{content:'';position:absolute;inset:4px;border-radius:10px;border:1.5px solid rgba(90,45,0,.35);pointer-events:none}
+.btn.gold:not(:disabled):hover{box-shadow:3px 4px 0 var(--gold-deep),0 16px 36px rgba(255,150,40,.46),inset 0 1.5px 0 rgba(255,255,255,.65)}
+.btn.gold:not(:disabled):active{transform:translate(3px,4px);box-shadow:0 0 0 var(--gold-deep),0 6px 16px rgba(255,150,40,.3),inset 0 1.5px 0 rgba(255,255,255,.5)}
+.btn.ghost,.btn.soft,.btn.add{color:var(--paper);background:rgba(12,18,60,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+  box-shadow:inset 0 0 0 2px var(--wheat),3px 4px 0 rgba(0,0,0,.45)}
+.btn.ghost:not(:disabled):hover,.btn.soft:not(:disabled):hover,.btn.add:not(:disabled):hover{background:rgba(30,42,110,.9);box-shadow:inset 0 0 0 2px var(--gold-hi),3px 4px 0 rgba(0,0,0,.45)}
+.btn.ghost:not(:disabled):active,.btn.soft:not(:disabled):active,.btn.add:not(:disabled):active{transform:translate(3px,4px);box-shadow:inset 0 0 0 2px var(--wheat),0 0 0 rgba(0,0,0,.45)}
+.btn.add{color:var(--wheat)}
+.bar .ghost{font-size:22px}.bar .icon{color:var(--wheat)}
+#spin{font-size:32px;letter-spacing:.03em;padding-top:4px}
+.guide li{background:rgba(255,255,255,.04);border:1.5px solid rgba(233,185,73,.4);border-radius:12px;box-shadow:3px 3px 0 rgba(0,0,0,.3)}
+.guide b{font-family:var(--display);font-weight:700;font-size:21px;line-height:1;color:var(--wheat);letter-spacing:.02em}
+.guide i{background:rgba(233,185,73,.14);box-shadow:inset 0 0 0 1.5px rgba(233,185,73,.6)}
+
+/* the question card is a printed paper card: cream, ink, a red hard shadow */
+#card .box{background:var(--paper);color:var(--ink2);border:2px solid var(--ink2);border-radius:20px;
+  box-shadow:0 0 0 2px var(--wheat),7px 8px 0 var(--red),0 30px 70px rgba(0,0,10,.6)}
+#card .box::before,#card .box::after{display:none}
+#card .chip{background:var(--ink2);color:var(--wheat);border:0;font-family:var(--display);font-weight:700;font-size:19px;letter-spacing:.06em;padding:4px 14px 2px}
+#card #who,#card #who *{color:var(--ink2)}
+#card #lead{color:#6b655b}
+#card #q{font-family:'Frank Ruhl Libre',serif!important;font-weight:900!important;font-size:clamp(26px,7.4vw,36px)!important;line-height:1.22!important;color:var(--ink2);text-wrap:balance}
+#card .btn.gold{background:var(--ink2);color:var(--wheat);box-shadow:3px 4px 0 var(--red);text-shadow:none}
+#card .btn.gold::before{border-color:rgba(233,185,73,.45)}
+#card .btn.gold:not(:disabled):hover{box-shadow:3px 4px 0 var(--red)}
+#card .btn.ghost,#card .btn.soft{background:transparent;color:var(--ink2);box-shadow:inset 0 0 0 2px var(--ink2),3px 4px 0 rgba(20,20,20,.25);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pill{font-family:var(--sans);font-weight:600}
+input{font-family:var(--sans)}
+#turn{text-shadow:none!important;filter:drop-shadow(0 3px 0 rgba(0,0,20,.6)) drop-shadow(0 10px 22px rgba(0,0,30,.55))}
+.duo .btn{font-size:23px}

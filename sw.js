@@ -1,8 +1,8 @@
 /* Offline: everything the game needs is cached on the first visit. Same-origin files only; the room signalling server (PeerJS) is never cached. */
-const V = 'sevivon-v15';
+const V = 'sevivon-v17';
 const FILES = ['./', 'index.html', 'style.css', 'fonts.css', 'content.js', 'logic.js', 'app.js', 'scene.js', 'game.js', 'remote.js', 'rooms.js', 'vendor/three.min.js', 'vendor/peerjs.min.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'dida-logo.svg', 'manifest.webmanifest',
   'fonts/frank-ruhl-libre-hebrew-900-normal.woff2', 'fonts/frank-ruhl-libre-latin-900-normal.woff2', 'fonts/frank-ruhl-libre-hebrew-700-normal.woff2', 'fonts/frank-ruhl-libre-latin-700-normal.woff2',
-  'fonts/rubik-hebrew-400-normal.woff2', 'fonts/rubik-latin-400-normal.woff2', 'fonts/rubik-hebrew-600-normal.woff2', 'fonts/rubik-latin-600-normal.woff2', 'fonts/rubik-hebrew-800-normal.woff2', 'fonts/rubik-latin-800-normal.woff2'];
+  'fonts/karantina-hebrew-400-normal.woff2', 'fonts/karantina-hebrew-700-normal.woff2', 'fonts/karantina-latin-400-normal.woff2', 'fonts/karantina-latin-700-normal.woff2', 'fonts/rubik-hebrew-400-normal.woff2', 'fonts/rubik-latin-400-normal.woff2', 'fonts/rubik-hebrew-600-normal.woff2', 'fonts/rubik-latin-600-normal.woff2', 'fonts/rubik-hebrew-800-normal.woff2', 'fonts/rubik-latin-800-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
