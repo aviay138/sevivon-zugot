@@ -41,7 +41,7 @@ const find = (s, pid) => s.players.find(p => p.pid === pid);
 
 function cleanName(raw) {
   // no control or bidi-override characters, single spaces, at most NAME_MAX characters
-  const t = String(raw ?? '').replace(/[\u0000-\u001f\u007f​-‏‪-‮⁦-⁩]/g, '').replace(/\s+/g, ' ').trim();
+  const t = String(raw ?? '').replace(/[\u0000-\u001f\u007f\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, '').replace(/\s+/g, ' ').trim();
   return [...t].slice(0, NAME_MAX).join('');
 }
 
@@ -101,6 +101,7 @@ function removePlayer(s, pid, now) {
   s.players.splice(i, 1);
   if (i < s.turn) s.turn--;
   if (s.card) s.card.g = s.card.g.filter(x => x !== pid);
+  if (s.card && !s.card.g.length) { s.card = null; if (s.phase === 'card') s.phase = 'playing'; }   // both of the pair left: no card to close
   if (s.hostPid === pid) s.hostPid = s.players.length ? s.players[i % s.players.length].pid : null;
   if (!s.players.length) { s.deleted = true; return true; }
   if (s.phase === 'playing' && s.turn >= s.players.length) nextRound(s);
@@ -133,10 +134,9 @@ function spin(s, by, now, rnd = cryptoRnd) {
   s.seq++;
   s.turn++;
   // a match is against every player's current letter, i.e. from their own last spin, whatever round it was in.
-  // The card goes to a pair: the spinner and ONE of them, never a pair that already had a card in this game.
+  // The card goes to a pair: the spinner and ONE of them. The same pair may meet again, with a new question.
   const same = s.players.filter(p => p !== me && p.letter === k);
-  const used = new Set(s.pairs);
-  const fresh = same.filter(p => !used.has(pairKey(me.pid, p.pid)));
+  const fresh = same;
   s.spin = { pid: me.pid, k, n: s.seq };
   if (fresh.length) {
     const partner = fresh[fresh.length > 1 ? rnd(fresh.length) : 0];
@@ -146,9 +146,8 @@ function spin(s, by, now, rnd = cryptoRnd) {
     s.phase = 'card';
     return { ok: true, k, match: true, partner: partner.pid };
   }
-  if (same.length) s.spin.rp = same.map(p => p.pid);   // same letter, but every such pair already met: no card
   if (s.turn >= s.players.length) nextRound(s);
-  return { ok: true, k, match: false, repeat: same.length > 0 };
+  return { ok: true, k, match: false, repeat: false };
 }
 
 const mayCloseCard = (s, by) => s.card && (s.card.g.includes(by) || by === s.hostPid);
@@ -211,7 +210,7 @@ function publicState(s, now) {
   return {
     t: 'st', ph: s.phase, cur, host: s.hostPid, rd: s.round, sg: stageOf(s), lg: s.lang,
     L: s.players.map(p => (p.letter === null ? '.' : String(p.letter))).join(''),
-    card: s.card, spin: s.spin, jo: joinOpen(s, now), ju: s.joinUntil,
+    pc: s.pairs.length, card: s.card, spin: s.spin, jo: joinOpen(s, now), ju: s.joinUntil,
   };
 }
 

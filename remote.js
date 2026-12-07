@@ -33,6 +33,7 @@
   const p = (text, cls = '') => el('p', { textContent: text, className: cls });
 
   function toSingle() {
+    if (sev) { sev.setLit(0, true); }
     // back to the ordinary single-device game: no room, no link in the address bar
     stop();
     window.__remote = null;
@@ -90,6 +91,7 @@
 
   async function createRoom(err) {
     try {
+      await window.loadRemote();
       const r = await fetch('/room/new', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ lang: I18N.lang }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.id) return j.id;
@@ -107,6 +109,7 @@
     show(t('rJoinTitle'), p(t('rChecking'), 'rnote'));
     let st;
     try {
+      await window.loadRemote();
       const r = await fetch('/room/' + id);
       st = await r.json().catch(() => ({}));
       if (r.status === 404 || !st.exists) return expiredView();
@@ -181,7 +184,7 @@
       case 'roster': r.roster = m.r; return render();
       case 'st': {
         const first = r.st === null;
-        if (m.lg && m.lg !== I18N.lang) I18N.set(m.lg);  // every screen in the room uses the room's language
+        if (m.lg && m.lg !== I18N.lang) I18N.set(m.lg, false);  // every screen in the room uses the room's language
         if (!first && m.rd > r.st.rd && m.ph !== 'lobby') r.newRound = m.rd;
         r.st = m;
         if (first || r.lastSpin === null) r.lastSpin = m.spin ? m.spin.n : 0;   // do not replay an old spin on arrival
@@ -222,8 +225,7 @@
       if (sev) sev.sfx(card);
       if (card && sev) sev.burst();
       else if (sev && r.st && r.st.ph !== 'lobby') {
-        const rp = sp.rp || [];
-        const tail = rp.length === 1 ? t('already', { names: sev.joinNames([sp.pid, rp[0]].map(nameOf)) }) : rp.length ? t('alreadyAll', { name: nameOf(sp.pid) }) : t('noPair');
+        const tail = t('noPair');
         sev.toast(sev.glyph(sp.k), t('letterOf', { name: nameOf(sp.pid) }) + ' · ' + tail);
       }
       r.spunAt = Date.now();
@@ -255,11 +257,11 @@
     const box = $('players');
     box.textContent = '';
     r.roster.forEach(([pid, name, on], i) => {
-      const d = el('div', { className: 'pl' + (pid === st.cur && st.ph === 'playing' ? ' now' : '') + (on ? '' : ' off') });
-      const lt = letterOf(i);
-      d.append(el('span', { textContent: name + (pid === me ? ' · ' + t('rMe') : '') }), el('i', { textContent: lt || '·', className: lt ? '' : 'none' }));
-      box.append(d);
+      const c = st.L && st.L[i], has = c && c !== '.';
+      box.append(sev.pill({ name, letter: has ? +c : null, ci: i, now: pid === st.cur && st.ph === 'playing', off: !on, me: pid === me }));
     });
+    sev.hud(st.ph === 'lobby' ? null : st.rd, st.sg);
+    sev.setLit(Math.min(8, st.ph === 'card' ? Math.max(0, st.pc - 1) : st.pc), r.first !== false); r.first = false;
     // a new round (and stage) started: say so, after the result of the last spin
     if (r.newRound && !animating && st.ph === 'playing') {
       const n = r.newRound; r.newRound = 0;
@@ -279,7 +281,7 @@
     if (st.ph === 'card' && !animating) {
       const c = st.card, inGroup = c.g.includes(me);
       const a = nameOf(c.g[0]), b = c.g[1] ? nameOf(c.g[1]) : '';
-      sev.showCard({ k: c.k, st: c.st, q: c.q, a, b, canAct: inGroup || isHost(), wait: t('waiting', { names: sev.joinNames([a, b].filter(Boolean)) }) });
+      sev.showCard({ k: c.k, st: c.st, q: c.q, a, b, ca: r.roster.findIndex(x => x[0] === c.g[0]), cb: c.g[1] ? r.roster.findIndex(x => x[0] === c.g[1]) : 0, canAct: inGroup || isHost(), wait: t('waiting', { names: sev.joinNames([a, b].filter(Boolean)) }) });
     } else {
       $('card').hidden = true;
     }
@@ -302,7 +304,7 @@
       if (pid === R.me) li.append(el('span', { className: 'tag me', textContent: t('rMe') }));
       if (!on) li.append(el('span', { className: 'tag', textContent: t('rConnecting') }));
       if (withKick && isHost() && pid !== R.me) {
-        const b = btn(t('rKick'), '', () => { if (confirm(t('rKickQ', { name }))) send('kick', { pid }); });
+        const b = btn(t('rKick'), '', async () => { if (await sevConfirm(t('rKickQ', { name }), t('rKick'))) send('kick', { pid }); });
         b.className = ''; b.setAttribute('aria-label', t('rKickLabel', { name }));
         li.append(b);
       }
@@ -347,7 +349,7 @@
     const acts = el('div', { className: 'rbtns' }, btn(t('rBack'), 'gold', hideSheet));
     // host: start over in a new room with a new link (everybody here follows), e.g. after the hour to let more people join
     if (isHost()) acts.append(btn(t('rNewLink'), 'add', async () => {
-      if (!confirm(t('rNewLinkQ'))) return;
+      if (!(await sevConfirm(t('rNewLinkQ'), t('rNewLink')))) return;
       const id = await createRoom(null);
       if (id) send('move', { id }); else say(t('rNewLinkFail'));
     }));
@@ -355,11 +357,12 @@
     show(t('rPlayers'), ...(R.st.jo ? linkBlock() : []), el('p', { className: 'rcount', textContent: t('rCount', { n }) }), playerList(true), acts);
   }
 
-  function leave() {
-    if (!confirm(t('rLeaveQ'))) return;
+  async function leave() {
+    if (!(await sevConfirm(t('rLeaveQ'), t('rLeave')))) return;
     send('leave');
     setJSON(CREDS, null);
-    toSingle();
+    sheet.hidden = true;
+    setTimeout(toSingle, 200);   // let the leave message go out before the connection closes
   }
 
   const api = {
@@ -377,6 +380,7 @@
   I18N.on(() => { if (R) { R.title = null; render(); } });
   if (window.__sev && window.__sev.spinTo) ready(); else addEventListener('sev-ready', ready, { once: true });
 
+  try { if (localStorage.getItem('sevzug-host')) window.loadRemote(); } catch {}   // a room this browser opened before a reload comes back
   if (startId !== null) {
     window.__remote = api;
     document.body.classList.add('remote');
