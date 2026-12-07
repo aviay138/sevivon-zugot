@@ -29,7 +29,7 @@ label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.95rem}
 .row>*{flex:1}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
 .chip{background:#364186;color:var(--ink);padding:8px 12px;min-height:40px;font-weight:600}
-.players{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.players{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
 .pl{background:#161d4a;border-radius:16px;padding:12px;text-align:center;border:3px solid transparent;transition:.2s}
 .pl.turn{border-color:var(--gold);box-shadow:0 0 18px #f6c64b55}
 .pl .n{font-weight:700}.pl .c{font-size:1.8rem;color:var(--gold2)}
@@ -43,7 +43,7 @@ label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.95rem}
 @media (prefers-reduced-motion:reduce){.spin .top svg{animation:none}}
 .res{min-height:3.4em;font-size:1.1rem;font-weight:600}
 .res .l{display:inline-block;font-size:1.8rem;color:var(--gold)}
-.log{max-height:150px;overflow:auto;font-size:.9rem;color:var(--mute);padding:0;margin:0;list-style:none}
+.log{color-scheme:dark;max-height:150px;overflow:auto;font-size:.9rem;color:var(--mute);padding:0;margin:0;list-style:none}
 .log li{padding:3px 0;border-bottom:1px solid #ffffff14}
 .status{padding:8px 12px;border-radius:12px;background:#161d4a;margin:8px 0;font-size:.95rem}
 .ok{color:var(--ok)}.bad{color:var(--bad)}
@@ -51,6 +51,8 @@ label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.95rem}
 .legend b{color:var(--gold)}
 .hidden{display:none!important}
 .back{background:none;color:var(--mute);padding:6px 0;min-height:36px;font-weight:600}
+ol.rules{padding-inline-start:20px;margin:6px 0;color:var(--ink)}ol.rules li{margin:6px 0}.k{color:var(--gold);font-weight:800}
+.qbox{margin:6px 0 12px;text-align:center}.qbox .qt{font-size:1.15rem;font-weight:700;margin:6px 0 12px}.qbox button{display:block;width:100%;margin:8px 0;text-align:right;background:#364186;color:var(--ink)}.qbox button.good{background:#1f8f66;color:#fff}.qbox button.badc{background:#a63a4b;color:#fff}.stagepill{display:inline-block;background:#161d4a;color:var(--gold2);border-radius:999px;padding:2px 12px;font-size:.9rem;margin-bottom:6px}
 ol.steps{padding-inline-start:20px;margin:6px 0}
 </style>
 </head>
@@ -60,6 +62,16 @@ ol.steps{padding-inline-start:20px;margin:6px 0}
 <p class="sub">נס גדול היה שם, ועכשיו גם משחקים בזוגות</p>
 
 <section id="home">
+  <div class="card" id="rulesCard">
+    <h2>החוקים, ממש בקצרה</h2>
+    <ol class="rules">
+      <li><b>כל תור מתחיל בשאלה.</b> עונים נכון והסביבון שלך. טועים והתור עובר.</li>
+      <li><b>הסביבון:</b> <span class="k">נ</span> כלום, <span class="k">ג</span> לוקחים את כל הקופה, <span class="k">ה</span> חצי מהקופה, <span class="k">ש</span> מוסיפים 1 לקופה.</li>
+      <li><b>כסף:</b> כולם מכניסים 1 לקופה בהתחלה ושוב כשהיא מתרוקנת. נגמרו המטבעות? יוצאים.</li>
+      <li><b>שלבים:</b> כל 3 שאלות נגמר שלב. בוחרים: שלב הבא (שאלות קשות יותר) או לחזור על השלב, כמה פעמים שרוצים.</li>
+      <li><b>מנצח:</b> האחרון שנשאר במשחק.</li>
+    </ol>
+  </div>
   <div class="card menu">
     <h2>איך משחקים?</h2>
     <button id="goLocal">על מכשיר אחד<small>2 עד 6 שחקנים מעבירים את הטלפון ביניהם</small></button>
@@ -70,15 +82,7 @@ ol.steps{padding-inline-start:20px;margin:6px 0}
     <p style="margin:0;color:var(--mute)" id="friendsHint">אחרי משחק הם יישמרו כאן במכשיר הזה, ואפשר להוסיף אותם בנגיעה.</p>
     <div class="chips" id="friendsList"></div>
   </div>
-  <div class="card">
-    <h2>חוקים</h2>
-    <div class="legend">
-      <div><b>נ</b> נס: כלום</div><div><b>ג</b> גדול: לוקחים הכול</div>
-      <div><b>ה</b> הלף: חצי הקופה</div><div><b>ש</b> שם: מוסיפים 1 לקופה</div>
-    </div>
-    <p style="color:var(--mute);margin:10px 0 0">כל אחד מתחיל עם 5 מטבעות (4 אם משחקים שלושה או יותר). כולם מכניסים 1 לקופה בהתחלה, ושוב כשהקופה מתרוקנת. מי שנגמרו לו המטבעות יוצא. האחרון שנשאר מנצח.</p>
-  </div>
-</section>
+  </section>
 
 <section id="setup" class="hidden">
   <button class="back" id="b1">→ חזרה</button>
@@ -130,6 +134,7 @@ ol.steps{padding-inline-start:20px;margin:6px 0}
 
 <section id="game" class="hidden">
   <div class="card stage" id="stage">
+    <div class="stagepill" id="stagePill">שלב 1</div>
     <div class="pot">קופה: <b id="pot">0</b></div>
     <div class="top"><svg viewBox="0 0 150 170" aria-hidden="true">
       <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#d9a52c"/><stop offset=".5" stop-color="#ffe49a"/><stop offset="1" stop-color="#d9a52c"/></linearGradient></defs>
@@ -138,7 +143,11 @@ ol.steps{padding-inline-start:20px;margin:6px 0}
       <text id="topLetter" x="75" y="95" text-anchor="middle" font-size="58" font-weight="800" fill="#3a2a00" font-family="Arial,sans-serif">ס</text>
     </svg></div>
     <div class="res" id="res" aria-live="polite">מוכנים לסיבוב</div>
+    <div class="qbox hidden" id="qBox"><div class="qt" id="qText"></div><div id="qOpts"></div></div>
     <button class="big" id="spinBtn">סובבו!</button>
+    <div class="qbox hidden" id="stageBox"><div class="qt" id="stageMsg"></div>
+      <button id="nextStage" style="background:var(--gold);color:#2a2000">לשלב הבא (שאלות קשות יותר)</button>
+      <button id="repStage">לחזור על השלב</button></div>
     <div class="status hidden" id="turnNote"></div>
   </div>
   <div class="card"><div class="players" id="players"></div></div>
@@ -190,9 +199,9 @@ function setCount(n){
 // ---- game state
 let G=null,mode="local",net=null,myIdx=0,role="";
 function newGame(names){
-  G={p:names.map(n=>({n,c:startCoins(names.length),out:false})),pot:0,turn:0,last:null,log:[],over:false,winner:null,n:0};
+  G={p:names.map(n=>({n,c:startCoins(names.length),out:false})),pot:0,turn:0,last:null,log:[],over:false,winner:null,n:0,stage:1,qCount:0,used:[],q:null,phase:'q'};
   G.p.forEach(p=>{p.c--;G.pot++});
-  G.log.unshift("כולם הכניסו 1 לקופה");
+  G.log.unshift("כולם הכניסו 1 לקופה");pickQ();
 }
 function alive(){return G.p.map((p,i)=>i).filter(i=>!G.p[i].out)}
 function nextTurn(){const a=alive();let i=G.turn;do{i=(i+1)%G.p.length}while(G.p[i].out);G.turn=i}
@@ -218,8 +227,52 @@ function applySpin(side){
   if(alive().length<=1){G.over=true;const w=alive()[0];G.winner=w===undefined?null:w;
     if(G.winner===null){let b=0;G.p.forEach((x,i)=>{if(x.c>=G.p[b].c)b=i});G.winner=b}
     G.log.unshift("המשחק נגמר")}
-  else{nextTurn()}
+  else{nextTurn();endQuestion()}
   G.log=G.log.slice(0,40);
+}
+
+const QS=[
+[1,"כמה ימים נמשך חג החנוכה?",["שמונה","שבעה","שלושה","עשרה"],0],
+[1,"באיזה חודש עברי חל חנוכה?",["כסלו","ניסן","אב","תשרי"],0],
+[1,"איך נקרא הכלי שבו מדליקים את נרות החנוכה?",["חנוכייה","מנורת שבת","קערה","כוסית"],0],
+[1,"מה כתוב על הסביבון שבישראל?",["נס גדול היה פה","שמע ישראל","חג שמח","ברוכים הבאים"],0],
+[1,"איך נקרא הנר שמדליקים ממנו את שאר הנרות?",["שמש","מלך","ראשון","נר נשמה"],0],
+[1,"איזה מאכל מסורתי אוכלים בחנוכה?",["סופגניות","מצות","המנטשן","חלה"],0],
+[2,"מי היה מנהיג המרד אחרי מתתיהו?",["יהודה המכבי","דוד המלך","שמשון","בר כוכבא"],0],
+[2,"מי היו החשמונאים?",["משפחה שהנהיגה את המרד נגד היוונים","חיילי הצבא היווני","כוהנים מבבל","סוחרים מפרס"],0],
+[2,"באיזה מקום קרה נס פך השמן?",["בית המקדש בירושלים","בבית הכנסת בבבל","בהר סיני","בחברון"],0],
+[2,"באיזו עיר התחיל המרד של מתתיהו?",["מודיעין","תל אביב","צפת","אילת"],0],
+[2,"כמה זמן היה אמור להספיק פך השמן שנמצא?",["יום אחד","שבוע","שלושה ימים","חודש"],0],
+[2,"איזה מלך יווני גזר גזרות על היהודים?",["אנטיוכוס","פרעה","נבוכדנצר","כורש"],0],
+[3,"כמה נרות מדליקים בסך הכול בכל שמונת הלילות, בלי השמשים?",["36","28","44","8"],0],
+[3,"באיזה תאריך עברי מדליקים את הנר הראשון (ביום שמסתיים בערב)?",["כ\"ה בכסלו","י\"ד באדר","ט\"ו בשבט","א' בתשרי"],0],
+[3,"איזו ברכה מברכים רק בלילה הראשון?",["שהחיינו","המוציא","בורא פרי הגפן בלבד","הגומל"],0],
+[3,"מה פירוש המילה חנוכה?",["חנוכת בית המקדש, הקדשה מחדש","ניצחון","נרות","שמן"],0],
+[3,"איזה ספר שאינו בתנ\"ך מספר על המרד?",["ספר המקבים","ספר שמות","מגילת אסתר","ספר יונה"],0],
+[3,"בערך באיזו שנה נחנך בית המקדש מחדש?",["164 לפני הספירה","70 לספירה","1948","586 לפני הספירה"],0]
+];
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function pickQ(){
+  const lvl=Math.min(G.stage,3);
+  let pool=QS.map((q,i)=>i).filter(i=>QS[i][0]===lvl&&!G.used.includes(i));
+  if(!pool.length){G.used=G.used.filter(i=>QS[i][0]!==lvl);pool=QS.map((q,i)=>i).filter(i=>QS[i][0]===lvl)}
+  const id=pool[Math.floor(Math.random()*pool.length)];G.used.push(id);
+  const q=QS[id],opts=shuffle(q[2].map((t,i)=>({t,ok:i===q[3]})));
+  G.q={t:q[1],o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok),picked:null};G.phase="q";
+}
+function endQuestion(){
+  G.qCount++;
+  if(G.qCount>=3&&!G.over){G.phase="stage";G.log.unshift("סוף שלב "+G.stage)}
+  else if(!G.over)pickQ();
+}
+function applyAnswer(i){
+  const p=G.p[G.turn];G.q.picked=i;
+  if(i===G.q.a){G.phase="spin";G.log.unshift(p.n+": תשובה נכונה, מסובב")}
+  else{G.log.unshift(p.n+": טעות, התור עובר");nextTurn();endQuestion()}
+}
+function applyStage(c){
+  if(c==="next")G.stage++;
+  G.qCount=0;G.log.unshift(c==="next"?"עוברים לשלב "+G.stage:"חוזרים על שלב "+G.stage);pickQ();
 }
 // ---- render
 function render(){
@@ -237,9 +290,18 @@ function render(){
   const lg=$("log");lg.innerHTML="";G.log.slice(0,12).forEach(t=>{const li=document.createElement("li");li.textContent=t;lg.appendChild(li)});
   if(G.last!==null){$("topLetter").textContent=SIDES[G.last].l;$("res").innerHTML='יצא <span class="l">'+SIDES[G.last].l+'</span> '+SIDES[G.last].t}
   const mine=mode==="local"||G.turn===myIdx;
+  $("stagePill").textContent="שלב "+G.stage+" · שאלה "+Math.min(G.qCount+1,3)+" מתוך 3";
+  const inQ=!G.over&&G.phase==="q",inSpin=!G.over&&G.phase==="spin",inStage=!G.over&&G.phase==="stage";
+  $("qBox").classList.toggle("hidden",!inQ);
+  $("spinBtn").classList.toggle("hidden",!inSpin);
+  $("stageBox").classList.toggle("hidden",!inStage);
+  if(inStage)$("stageMsg").textContent="סיימתם שלב "+G.stage+". מה עושים עכשיו?";
+  if(inQ){$("qText").textContent=G.p[G.turn].n+", "+G.q.t;const ob=$("qOpts");ob.innerHTML="";
+    G.q.o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.disabled=!mine||G.q.picked!==null;if(G.q.picked!==null){if(i===G.q.a)b.classList.add('good');else if(i===G.q.picked)b.classList.add('badc')}b.onclick=()=>chooseAns(i);ob.appendChild(b)})}
   $("spinBtn").disabled=G.over||!mine;
   const tn=$("turnNote");
-  if(!G.over&&mode==="local"){tn.classList.remove("hidden");tn.textContent="תור של "+G.p[G.turn].n+": מעבירים לו את המכשיר"}
+  if(!G.over&&inStage){tn.classList.add("hidden")}
+  else if(!G.over&&mode==="local"){tn.classList.remove("hidden");tn.textContent="תור של "+G.p[G.turn].n+": מעבירים לו את המכשיר"}
   else if(!G.over&&!mine){tn.classList.remove("hidden");tn.textContent="ממתינים ל"+G.p[G.turn].n}
   else tn.classList.add("hidden");
   $("endCard").classList.toggle("hidden",!G.over);
@@ -260,8 +322,23 @@ function afterChange(){
   if(mode==="online"&&role==="host"&&net&&net.open)net.send({t:"state",G});
   if(G.over&&!finishedSaved){finishedSaved=true;saveFriends(mode==="online"?G.p.filter((p,i)=>i!==myIdx).map(p=>p.n):G.p.map(p=>p.n))}
 }
+function chooseAns(i){
+  if(busy||!G||G.over||G.phase!=="q")return;
+  if(mode==="online"&&role==="guest"){if(G.turn===myIdx&&net&&net.open)net.send({t:"ans",i});return}
+  if(mode==="online"&&G.turn!==myIdx)return;
+  busy=true;
+  const btns=[...document.querySelectorAll("#qOpts button")];btns.forEach(b=>b.disabled=true);
+  if(btns[G.q.a])btns[G.q.a].classList.add("good");if(i!==G.q.a&&btns[i])btns[i].classList.add("badc");
+  setTimeout(()=>{busy=false;applyAnswer(i);render();afterChange()},900);
+}
+function chooseStage(c){
+  if(!G||G.phase!=="stage")return;
+  if(mode==="online"&&role==="guest"){if(net&&net.open)net.send({t:"stage",c});return}
+  applyStage(c);render();afterChange();
+}
+$("nextStage").onclick=()=>chooseStage("next");$("repStage").onclick=()=>chooseStage("repeat");
 $("spinBtn").onclick=()=>{
-  if(busy||G.over)return;
+  if(busy||G.over||G.phase!=="spin")return;
   if(mode==="local"||role==="host"){if(G.turn!==myIdx&&mode==="online")return;doSpin(Math.floor(Math.random()*4))}
   else if(net&&net.open){net.send({t:"spin"});$("spinBtn").disabled=true}
 };
@@ -300,7 +377,9 @@ function onMsg(m){
   if(m.t==="hello"){peerName=m.n;if(role==="host"){mode="online";myIdx=0;finishedSaved=false;newGame([myName(),peerName]);render();net.send({t:"state",G})}}
   else if(m.t==="state"&&role==="guest"){mode="online";myIdx=1;const prev=G&&G.n;G=m.G;
     if(prev!==undefined&&G.last!==null&&G.n!==prev){animateSpin(()=>{render();afterChange()})}else render();afterChange()}
-  else if(m.t==="spin"&&role==="host"&&G&&!G.over&&G.turn===1&&!busy){doSpin(Math.floor(Math.random()*4))}
+  else if(m.t==="ans"&&role==="host"&&G&&!G.over&&G.phase==="q"&&G.turn===1&&!busy){busy=true;G.q.picked=m.i;net.send({t:"state",G});setTimeout(()=>{busy=false;applyAnswer(m.i);render();afterChange()},900)}
+  else if(m.t==="stage"&&role==="host"&&G&&G.phase==="stage"){applyStage(m.c);render();afterChange()}
+  else if(m.t==="spin"&&role==="host"&&G&&!G.over&&G.phase==="spin"&&G.turn===1&&!busy){doSpin(Math.floor(Math.random()*4))}
 }
 $("goOnline").onclick=()=>{mode="online";show("online")};
 $("b2").onclick=()=>{if(net){net.close();net=null}show("home")};
@@ -330,7 +409,7 @@ $("copyOffer").onclick=()=>copy("offerOut");$("copyAns").onclick=()=>copy("answe
 try{$("myName").value=localStorage.getItem("sev_me")||""}catch(e){}
 $("myName").oninput=()=>{try{localStorage.setItem("sev_me",$("myName").value)}catch(e){}};
 setCount(2);renderFriends();
-window.__t={newGame:()=>{},applySpin};
+
 })();
 </script>
 </body>
