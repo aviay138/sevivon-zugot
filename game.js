@@ -105,6 +105,7 @@
   }
 
   /* ---------- the game state (single device) ---------- */
+  const LAPS = window.SEVLOGIC.LAPS || 1;
   let players = [], turn = 0, started = false, round = 1, lap = 0, stg = 0, cardsN = 0, card = null, seq = 0, lock = false, moving = false, cardTimer = 0, betweenTimer = 0;
   const decks = {};
   function drawIdx(st) { const k = I18N.lang + st; if (!decks[k] || !decks[k].length) decks[k] = shuffle(L().stages[st].q.map((_, i) => i)); return decks[k].pop(); }
@@ -184,7 +185,7 @@
     turn++;
     if (turn >= players.length) {
       turn = 0; lap++;
-      if (lap >= 3) { lap = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, rd: round - 1, end: round > 5, canAct: true }), 1600); }
+      if (lap >= LAPS) { lap = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, rd: round - 1, end: round > 5, canAct: true }), 1600); }
       else lock = false;
     } else lock = false;
     renderBar();

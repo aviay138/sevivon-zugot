@@ -92,7 +92,7 @@ function disconnect(s, pid, now) {
 
 // after the last player the next round starts right away: no stop, the first player just spins again.
 // letters are kept (each player's letter stays until they spin again), so they still match in the new round.
-const ROUNDS = 5, LAPS = 3;
+const ROUNDS = 5, LAPS = 1;   // a round is one spin for every player
 function afterTurn(s) { if (s.turn >= s.players.length) { s.lap = (s.lap || 0) + 1; s.turn = 0; if (s.lap >= LAPS) { s.lap = 0; nextRound(s); } } }
 function nextRound(s) { s.turn = 0; s.round++; s.phase = s.round > ROUNDS ? 'ended' : 'between'; s.between = s.phase === 'between'; }
 
@@ -225,4 +225,4 @@ function choose(s, by, v) {
   s.phase = 'playing'; s.between = false; s.turn = 0;
   return { ok: true };
 }
-window.SEVLOGIC = { newRoom, join, disconnect, removePlayer, leave, kick, start, spin, done, swap, skip, moveTo, tick, nextAlarm, roster, publicState, choose, joinOpen, cleanName, JOIN_TTL, randomId, find, stageOf };
+window.SEVLOGIC = { LAPS, newRoom, join, disconnect, removePlayer, leave, kick, start, spin, done, swap, skip, moveTo, tick, nextAlarm, roster, publicState, choose, joinOpen, cleanName, JOIN_TTL, randomId, find, stageOf };
