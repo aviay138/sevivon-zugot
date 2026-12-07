@@ -250,7 +250,7 @@
     const st = r.st, me = r.me, animating = !!r.anim;
 
     // header: whose turn, and the players as pills (scrolls when there are many)
-    const tk = st.ph === 'lobby' ? ['rTitle'] : animating ? ['rSpinning'] : st.ph === 'card' ? ['rMatch'] : st.ph === 'between' ? ['betweenT']
+    const tk = st.ph === 'lobby' ? ['rTitle'] : animating ? ['rSpinning'] : st.ph === 'card' ? ['rMatch'] : st.ph === 'between' ? ['betweenT'] : st.ph === 'ended' ? ['endT']
       : st.cur === me ? ['rYourTurn'] : ['turnOf', nameOf(st.cur)];
     const title = I18N.lang + tk.join('|');
     if (r.title !== title) { r.title = title; sev.setTitle(tk[0], tk[1]); }
@@ -287,7 +287,8 @@
     }
 
     // between rounds: the host picks the next stage or another round
-    if (st.ph === 'between' && !animating) sev.showBetween({ st: st.sg, canAct: isHost(), wait: t('betweenWait', { name: nameOf(st.host) }) });
+    if (st.ph === 'ended' && !animating) sev.showBetween({ st: st.sg, rd: 5, end: true });
+    else if (st.ph === 'between' && !animating) sev.showBetween({ st: st.sg, rd: st.rd - 1, canAct: isHost(), wait: t('betweenWait', { name: nameOf(st.host) }) });
     else sev.hideBetween();
 
     // the room sheet: lobby, or the players list when opened. No stop between rounds: the next round just goes on.
@@ -368,6 +369,7 @@
   const api = {
     send: (t, extra) => send(t, extra),
     spinClick: () => { if (R && R.st && R.st.ph === 'playing' && R.st.cur === R.me && !R.anim) { $('spin').disabled = true; send('spin'); } },
+    newGame: () => { send('leave'); setJSON(CREDS, null); toSingle(); },
     openPlayers: () => { if (!R || !R.st) return; R.view = 'players'; render(); },
   };
 

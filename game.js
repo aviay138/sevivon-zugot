@@ -51,11 +51,17 @@
 
   /* ---------- between rounds: next stage or repeat ---------- */
   function showBetween(c) { // {st, canAct, wait}
-    const S = L().stages, last = c.st >= S.length - 1;
-    $('bt').textContent = t('betweenT');
+    const S = L().stages, last = c.st >= S.length - 1, brep = $('brep');
+    $('bt').textContent = t(c.end ? 'endT' : 'betweenT');
     const tr = $('track'); tr.textContent = '';
     S.forEach((_, i) => { if (i) { const l = document.createElement('span'); l.className = 'ln'; tr.append(l); } const n = document.createElement('span'); n.className = 'nd' + (i < c.st ? ' done' : i === c.st ? ' cur' : ''); n.textContent = i + 1; tr.append(n); });
-    $('bc').textContent = t('stageN', { n: c.st + 1 }) + ' · ' + S[c.st].name;
+    $('bc').textContent = t('roundOf', { n: Math.min(c.rd || 1, 5) }) + ' · ' + S[c.st].name;
+    if (c.end) {
+      $('bp').textContent = t('endText'); $('bp').hidden = false; $('bnext').hidden = true; brep.textContent = t('newGame'); brep.dataset.end = '1';
+      $('bacts').hidden = false; $('bwait').hidden = true;
+      const was = !$('between').hidden; $('between').hidden = false; if (!was) FX.confetti(innerWidth / 2, innerHeight * .3, 90); return;
+    }
+    delete brep.dataset.end;
     $('bp').textContent = last ? t('betweenLast') : ''; $('bp').hidden = !last;
     $('bnext').hidden = last; if (!last) $('bnext').textContent = t('betweenNext', { name: S[c.st + 1].name });
     $('brep').textContent = t('betweenRepeat');
@@ -64,7 +70,13 @@
     if (!was) FX.confetti(innerWidth / 2, innerHeight * .3, 40);
   }
   function hideBetween() { $('between').hidden = true; }
+  function resetGame() {
+    clearTimeout(cardTimer); clearTimeout(betweenTimer); card = null; lock = false;
+    started = false; round = 1; lap = 0; stg = 0; turn = 0; cardsN = 0; players.forEach(p => { p.letter = null; });
+    $('card').hidden = true; hideBetween(); scene && scene.setLit(0); renderList(); renderBar();
+  }
   function pick(v) {
+    if ($('brep').dataset.end) { hideBetween(); if (remote()) return window.__remote.newGame(); resetGame(); $('setup').hidden = false; return; }
     if (remote()) return window.__remote.send('choose', { v });
     if (v === 'next' && stg < 3) stg++;
     hideBetween(); lock = false; renderBar();
@@ -88,12 +100,12 @@
   }
   function hud(r, s) { // round and stage; null hides it
     const h = $('hud'); if (r == null) { h.hidden = true; return; }
-    h.hidden = false; $('hudt').textContent = t('hudLine', { r, s: s + 1, stage: L().stages[s].name }); h.title = t('stageDots', { n: s + 1 });
+    h.hidden = false; $('hudt').textContent = t('hudLine', { r: Math.min(r, 5), s: s + 1, stage: L().stages[s].name }); h.title = t('stageDots', { n: s + 1 });
     document.querySelectorAll('#hudd i').forEach((e, i) => { e.className = i < s ? 'on' : i === s ? 'cur' : ''; });
   }
 
   /* ---------- the game state (single device) ---------- */
-  let players = [], turn = 0, started = false, round = 1, stg = 0, cardsN = 0, card = null, seq = 0, lock = false, moving = false, cardTimer = 0, betweenTimer = 0;
+  let players = [], turn = 0, started = false, round = 1, lap = 0, stg = 0, cardsN = 0, card = null, seq = 0, lock = false, moving = false, cardTimer = 0, betweenTimer = 0;
   const decks = {};
   function drawIdx(st) { const k = I18N.lang + st; if (!decks[k] || !decks[k].length) decks[k] = shuffle(L().stages[st].q.map((_, i) => i)); return decks[k].pop(); }
   const pairKey = (x, y) => x.id < y.id ? x.id + '|' + y.id : y.id + '|' + x.id;
@@ -141,15 +153,13 @@
     if (had) toast('', t('dupName'));
   });
   $('go').addEventListener('click', () => {
-    if (!started) { round = 1; stg = 0; cardsN = 0; turn = 0; started = true; lock = false; players.forEach(p => { p.letter = null; }); scene && scene.setLit(0); }   // a new game; reopening "Players" mid-game continues it
+    if (!started) { round = 1; lap = 0; stg = 0; cardsN = 0; turn = 0; started = true; lock = false; players.forEach(p => { p.letter = null; }); scene && scene.setLit(0); }   // a new game; reopening "Players" mid-game continues it
     if (turn >= players.length) turn = 0;
     $('setup').hidden = true; renderBar(); SND.ac();
   });
   $('newg').addEventListener('click', async () => {
     if (!(await sevConfirm(t('newGameQ'), t('newGame')))) return;
-    clearTimeout(cardTimer); clearTimeout(betweenTimer); card = null; lock = false;
-    started = false; round = 1; stg = 0; turn = 0; cardsN = 0; players.forEach(p => { p.letter = null; });
-    $('card').hidden = true; hideBetween(); scene && scene.setLit(0); renderList(); renderBar();
+    resetGame();
   });
   $('edit').addEventListener('click', () => { if (remote()) return window.__remote.openPlayers(); $('setup').hidden = false; renderList(); });
 
@@ -172,8 +182,11 @@
   }
   function next() {
     turn++;
-    if (turn >= players.length) { turn = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, canAct: true }), 1600); }
-    else lock = false;
+    if (turn >= players.length) {
+      turn = 0; lap++;
+      if (lap >= 3) { lap = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, rd: round - 1, end: round > 5, canAct: true }), 1600); }
+      else lock = false;
+    } else lock = false;
     renderBar();
   }
   $('done').addEventListener('click', () => {

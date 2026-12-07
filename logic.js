@@ -92,7 +92,9 @@ function disconnect(s, pid, now) {
 
 // after the last player the next round starts right away: no stop, the first player just spins again.
 // letters are kept (each player's letter stays until they spin again), so they still match in the new round.
-function nextRound(s) { s.turn = 0; s.round++; s.phase = 'between'; s.between = true; }
+const ROUNDS = 5, LAPS = 3;
+function afterTurn(s) { if (s.turn >= s.players.length) { s.lap = (s.lap || 0) + 1; s.turn = 0; if (s.lap >= LAPS) { s.lap = 0; nextRound(s); } } }
+function nextRound(s) { s.turn = 0; s.round++; s.phase = s.round > ROUNDS ? 'ended' : 'between'; s.between = s.phase === 'between'; }
 
 /** take a player out: turn order, the open card and the host role all follow */
 function removePlayer(s, pid, now) {
@@ -104,7 +106,7 @@ function removePlayer(s, pid, now) {
   if (s.card && !s.card.g.length) { s.card = null; if (s.phase === 'card') s.phase = 'playing'; }   // both of the pair left: no card to close
   if (s.hostPid === pid) s.hostPid = s.players.length ? s.players[i % s.players.length].pid : null;
   if (!s.players.length) { s.deleted = true; return true; }
-  if (s.phase === 'playing' && s.turn >= s.players.length) nextRound(s);
+  if (s.phase === 'playing') afterTurn(s);
   return true;
 }
 
@@ -120,7 +122,7 @@ function start(s, by, now) {
   if (by !== s.hostPid) return fail('host');
   if (s.phase !== 'lobby') return fail('phase');
   if (s.players.length < 2) return fail('few');
-  s.phase = 'playing'; s.turn = 0; s.round = 1; s.stage = 0; s.card = null; s.spin = null;
+  s.phase = 'playing'; s.turn = 0; s.round = 1; s.lap = 0; s.stage = 0; s.card = null; s.spin = null;
   return { ok: true };
 }
 
@@ -146,7 +148,7 @@ function spin(s, by, now, rnd = cryptoRnd) {
     s.phase = 'card';
     return { ok: true, k, match: true, partner: partner.pid };
   }
-  if (s.turn >= s.players.length) nextRound(s);
+  afterTurn(s);
   return { ok: true, k, match: false, repeat: false };
 }
 
@@ -156,7 +158,7 @@ function done(s, by, now) {
   if (s.phase !== 'card') return fail('phase');
   if (!mayCloseCard(s, by)) return fail('perm');
   s.card = null; s.phase = 'playing';
-  if (s.turn >= s.players.length) nextRound(s);
+  afterTurn(s);
   return { ok: true };
 }
 
@@ -175,7 +177,7 @@ function skip(s, by, now) {
   const cur = s.players[s.turn];
   if (!cur || cur.connected) return fail('connected');
   s.turn++;
-  if (s.turn >= s.players.length) nextRound(s);
+  afterTurn(s);
   return { ok: true };
 }
 
