@@ -72,7 +72,7 @@
   function hideBetween() { $('between').hidden = true; }
   function resetGame() {
     clearTimeout(cardTimer); clearTimeout(betweenTimer); card = null; lock = false;
-    started = false; round = 1; lap = 0; stg = 0; turn = 0; cardsN = 0; players.forEach(p => { p.letter = null; });
+    started = false; rc = 0; round = 1; lap = 0; stg = 0; turn = 0; cardsN = 0; players.forEach(p => { p.letter = null; });
     $('card').hidden = true; hideBetween(); scene && scene.setLit(0); renderList(); renderBar();
   }
   function pick(v) {
@@ -106,7 +106,7 @@
 
   /* ---------- the game state (single device) ---------- */
   const LAPS = window.SEVLOGIC.LAPS || 1;
-  let players = [], turn = 0, started = false, round = 1, lap = 0, stg = 0, cardsN = 0, card = null, seq = 0, lock = false, moving = false, cardTimer = 0, betweenTimer = 0;
+  let players = [], turn = 0, started = false, round = 1, lap = 0, stg = 0, cardsN = 0, rc = 0, card = null, seq = 0, lock = false, moving = false, cardTimer = 0, betweenTimer = 0;
   const decks = {};
   function drawIdx(st) { const k = I18N.lang + st; if (!decks[k] || !decks[k].length) decks[k] = shuffle(L().stages[st].q.map((_, i) => i)); return decks[k].pop(); }
   const pairKey = (x, y) => x.id < y.id ? x.id + '|' + y.id : y.id + '|' + x.id;
@@ -154,7 +154,7 @@
     if (had) toast('', t('dupName'));
   });
   $('go').addEventListener('click', () => {
-    if (!started) { round = 1; lap = 0; stg = 0; cardsN = 0; turn = 0; started = true; lock = false; players.forEach(p => { p.letter = null; }); scene && scene.setLit(0); }   // a new game; reopening "Players" mid-game continues it
+    if (!started) { rc = 0; round = 1; lap = 0; stg = 0; cardsN = 0; turn = 0; started = true; lock = false; players.forEach(p => { p.letter = null; }); scene && scene.setLit(0); }   // a new game; reopening "Players" mid-game continues it
     if (turn >= players.length) turn = 0;
     $('setup').hidden = true; renderBar(); SND.ac();
   });
@@ -172,7 +172,7 @@
     const same = players.filter(p => p !== me && p.letter === k), fresh = same;
     lock = true; renderBar();
     if (fresh.length) {
-      const partner = fresh[Math.random() * fresh.length | 0]; cardsN++;
+      const partner = fresh[Math.random() * fresh.length | 0]; cardsN++; rc++;
       sfx(true); burst();
       const st = stg; card = { k, st, qi: drawIdx(st), a: me.name, b: partner.name, ca: me.ci, cb: partner.ci };
       cardTimer = setTimeout(() => { if (card) showCard({ ...card, q: L().stages[card.st].q[card.qi] }); }, 350);
@@ -185,7 +185,7 @@
     turn++;
     if (turn >= players.length) {
       turn = 0; lap++;
-      if (lap >= LAPS) { lap = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, rd: round - 1, end: round > 5, canAct: true }), 700); }
+      if (lap >= LAPS && (rc > 0 || lap >= 3)) { lap = 0; rc = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, rd: round - 1, end: round > 5, canAct: true }), 700); }
       else lock = false;
     } else lock = false;
     renderBar();

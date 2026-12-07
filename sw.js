@@ -1,5 +1,5 @@
 /* Offline: everything the game needs is cached on the first visit. Same-origin files only; the room signalling server (PeerJS) is never cached. */
-const V = 'sevivon-v9';
+const V = 'sevivon-v10';
 const FILES = ['./', 'index.html', 'style.css', 'fonts.css', 'content.js', 'logic.js', 'app.js', 'scene.js', 'game.js', 'remote.js', 'rooms.js', 'vendor/three.min.js', 'vendor/peerjs.min.js', 'icon.svg', 'icon-192.png', 'icon-512.png', 'dida-logo.svg', 'manifest.webmanifest',
   'fonts/frank-ruhl-libre-hebrew-900-normal.woff2', 'fonts/frank-ruhl-libre-latin-900-normal.woff2', 'fonts/frank-ruhl-libre-hebrew-700-normal.woff2', 'fonts/frank-ruhl-libre-latin-700-normal.woff2',
   'fonts/rubik-hebrew-400-normal.woff2', 'fonts/rubik-latin-400-normal.woff2', 'fonts/rubik-hebrew-600-normal.woff2', 'fonts/rubik-latin-600-normal.woff2', 'fonts/rubik-hebrew-800-normal.woff2', 'fonts/rubik-latin-800-normal.woff2'];

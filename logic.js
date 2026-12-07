@@ -93,7 +93,7 @@ function disconnect(s, pid, now) {
 // after the last player the next round starts right away: no stop, the first player just spins again.
 // letters are kept (each player's letter stays until they spin again), so they still match in the new round.
 const ROUNDS = 5, LAPS = 1;   // a round is one spin for every player
-function afterTurn(s) { if (s.turn >= s.players.length) { s.lap = (s.lap || 0) + 1; s.turn = 0; if (s.lap >= LAPS) { s.lap = 0; nextRound(s); } } }
+function afterTurn(s) { if (s.turn >= s.players.length) { s.lap = (s.lap || 0) + 1; s.turn = 0; if (s.lap >= LAPS && ((s.rc || 0) > 0 || s.lap >= 3)) { s.lap = 0; s.rc = 0; nextRound(s); } } }
 function nextRound(s) { s.turn = 0; s.round++; s.phase = s.round > ROUNDS ? 'ended' : 'between'; s.between = s.phase === 'between'; }
 
 /** take a player out: turn order, the open card and the host role all follow */
@@ -122,7 +122,7 @@ function start(s, by, now) {
   if (by !== s.hostPid) return fail('host');
   if (s.phase !== 'lobby') return fail('phase');
   if (s.players.length < 2) return fail('few');
-  s.phase = 'playing'; s.turn = 0; s.round = 1; s.lap = 0; s.stage = 0; s.card = null; s.spin = null;
+  s.phase = 'playing'; s.turn = 0; s.round = 1; s.lap = 0; s.rc = 0; s.stage = 0; s.card = null; s.spin = null;
   return { ok: true };
 }
 
@@ -142,7 +142,7 @@ function spin(s, by, now, rnd = cryptoRnd) {
   s.spin = { pid: me.pid, k, n: s.seq };
   if (fresh.length) {
     const partner = fresh[fresh.length > 1 ? rnd(fresh.length) : 0];
-    s.pairs.push(pairKey(me.pid, partner.pid));
+    s.pairs.push(pairKey(me.pid, partner.pid)); s.rc = (s.rc || 0) + 1;
     const st = stageOf(s);
     s.card = { k, st, q: draw(s, st, rnd), g: [me.pid, partner.pid] };
     s.phase = 'card';
