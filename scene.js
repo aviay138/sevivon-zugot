@@ -259,7 +259,7 @@
     const pts = new Map(); let pinch0 = 0, dist0 = 0;
     let paused = false, idleT = 0;
     const pd = () => { const [a, b] = [...pts.values()]; return Math.hypot(a.x - b.x, a.y - b.y); };
-    function kick(v) { if (hooks.busy() || boost || (!settled && Math.abs(w) > .02)) return false; hooks.moving && hooks.moving(true); boost = { v, t: .3 }; spun = true; settled = false; return true; }
+    function kick(v) { if (hooks.busy() || boost || (!settled && Math.abs(w) > .02)) return false; hooks.moving && hooks.moving(true); boost = { v, t: .22 }; spun = true; settled = false; return true; }
     cv.addEventListener('pointerdown', e => {
       cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
       w = 0; boost = null; drag = true; settled = false; lx = e.clientX; ly = e.clientY; lastT = performance.now(); if (pts.size === 2) { pinch0 = pd(); dist0 = dist; }
@@ -280,7 +280,7 @@
     cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
     cv.addEventListener('wheel', e => { e.preventDefault(); dist = clamp(dist * (1 + e.deltaY * .001), 10, 26); }, { passive: false });
     const landAt = k => { const b = -k * QT; return b + TAU * Math.round((th - b) / TAU); };
-    function spinTo(k, cb) { hooks.moving && hooks.moving(true); forcedK = k; onLand = cb; boost = { v: (Math.random() < .5 ? -1 : 1) * rnd(.5, .72), t: .3 }; spun = true; settled = false; }
+    function spinTo(k, cb) { hooks.moving && hooks.moving(true); forcedK = k; onLand = cb; boost = { v: (Math.random() < .5 ? -1 : 1) * rnd(.5, .72), t: .22 }; spun = true; settled = false; }
 
     /* ---------- framing: keep the whole scene between the header and the footer, on any screen ---------- */
     const TOPW = new THREE.Vector3(), BOTW = new THREE.Vector3(0, -.05, 0), pvv = new THREE.Vector3();
@@ -336,7 +336,7 @@
       tt += dt; const fr = dt * 60;
       if (boost) { w += (boost.v - w) * (1 - Math.pow(.78, fr)); boost.t -= dt; if (boost.t <= 0) boost = null; }
       if (!drag) {
-        th += w * fr; if (!boost) w *= Math.pow(Math.abs(w) > .08 ? .981 : .94, fr);
+        th += w * fr; if (!boost) w *= Math.pow(Math.abs(w) > .08 ? .965 : .90, fr);
         if (!boost && Math.abs(w) < .012 && !settled) {
           w = 0; const target = forcedK === null ? Math.round(th / QT) * QT : landAt(forcedK);
           th += (target - th) * (1 - Math.pow(.78, fr));

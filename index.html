@@ -57,6 +57,13 @@
     <h2 id="stt" class="goldtext" data-t="title"></h2>
     <div class="plates" id="plates" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <div class="orn" aria-hidden="true"></div>
+    <div class="sec" data-t="gT"></div>
+    <ul class="guide" id="guide">
+      <li><i data-ic="spin"></i><div><b data-t="gSpinT"></b><span data-t="gSpinD"></span></div></li>
+      <li><i data-ic="edit"></i><div><b data-t="gEditT"></b><span data-t="gEditD"></span></div></li>
+      <li><i data-ic="share"></i><div><b data-t="gShareT"></b><span data-t="gShareD"></span></div></li>
+      <li><i data-ic="mute"></i><div><b data-t="gMuteT"></b><span data-t="gMuteD"></span></div></li>
+    </ul>
     <div class="sec" data-t="players"></div>
     <form class="row" id="addf">
       <input id="name" maxlength="18" autocomplete="off" enterkeyhint="done" data-tp="namePh" data-ta="namePh">
@@ -162,5 +169,6 @@
 window.loadRemote=()=>window.__peerP||(window.__peerP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/peerjs.min.js';s.onload=()=>{const r=document.createElement('script');r.src='rooms.js';r.onload=ok;r.onerror=no;document.head.append(r)};s.onerror=no;document.head.append(s)}));
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
+<script>document.querySelectorAll('#guide [data-ic]').forEach(function(i){var b=document.getElementById(i.dataset.ic),v=b&&b.querySelector('svg');if(v)i.appendChild(v.cloneNode(true))})</script>
 </body>
 </html>
