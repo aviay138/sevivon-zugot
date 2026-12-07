@@ -365,10 +365,12 @@ function showCard(c){ // {k, st, q (template), a, b, canAct, wait}
 }
 
 /* ---------- between rounds: next stage or repeat ---------- */
-function showBetween(c){ // {st, canAct, wait}
+function showBetween(c){ // {st, rd, end, canAct, wait}
   const S=L().stages,last=c.st>=S.length-1;
-  $('bt').textContent=t('betweenT');
-  $('bc').textContent=t('stageN',{n:c.st+1})+' · '+S[c.st].name;
+  $('bt').textContent=t(c.end?'endT':'betweenT');
+  $('bc').textContent=t('roundOf',{n:Math.min(c.rd||1,5)})+' · '+S[c.st].name;
+  if(c.end){$('bp').textContent=t('endText');$('bp').hidden=false;$('bnext').hidden=true;$('brep').textContent=t('newGame');$('brep').dataset.end='1';$('bacts').hidden=false;$('bwait').hidden=true;$('between').hidden=false;return}
+  delete $('brep').dataset.end;
   $('bp').textContent=last?t('betweenLast'):'';$('bp').hidden=!last;
   $('bnext').hidden=last;if(!last)$('bnext').textContent=t('betweenNext',{name:S[c.st+1].name});
   $('brep').textContent=t('betweenRepeat');
@@ -377,6 +379,7 @@ function showBetween(c){ // {st, canAct, wait}
 }
 function hideBetween(){$('between').hidden=true}
 function pick(v){
+  if($('brep').dataset.end){hideBetween();if(window.__remote)return window.__remote.newGame();started=false;turn=0;round=1;lap=0;stg=0;pairs=new Set();players.forEach(p=>p.letter=null);$('setup').hidden=false;renderList();renderBar();return}
   if(window.__remote)return window.__remote.send('choose',{v});
   if(v==='next'&&stg<3)stg++;hideBetween();renderBar();
 }
@@ -389,7 +392,7 @@ function toast(letter,msg){const el=$('toast');el.textContent='';if(letter){cons
 function setTitle(key,name){const el=$('turn');el.textContent='';if(name===undefined){el.textContent=t(key);return}const [a,b]=t(key,{}).split('{name}');const em=document.createElement('em');em.textContent=name;el.append(a,em,b||'')}
 
 /* ---------- single-device game ---------- */
-let players=[],turn=0,started=false,round=1,stg=0,pairs=new Set(),card=null,seq=0;
+let players=[],turn=0,started=false,round=1,lap=0,stg=0,pairs=new Set(),card=null,seq=0;
 const decks={};
 function drawIdx(st){const k=I18N.lang+st;if(!decks[k]||!decks[k].length)decks[k]=shuffle(L().stages[st].q.map((_,i)=>i));return decks[k].pop()}
 const stage=()=>stg;
@@ -422,7 +425,7 @@ function renderBar(){
 }
 $('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('name').value.replace(/\s+/g,' ').trim();if(!v)return;players.push({id:++seq,name:v,letter:null});rememberName(v);$('name').value='';save();renderList();$('name').focus()});
 $('go').addEventListener('click',()=>{
-  if(!started){round=1;stg=0;pairs=new Set();turn=0;started=true}   // a new game; reopening "Players" mid-game continues it
+  if(!started){round=1;lap=0;stg=0;pairs=new Set();turn=0;started=true}   // a new game; reopening "Players" mid-game continues it
   if(turn>=players.length)turn=0;
   $('setup').hidden=true;renderBar()});
 $('edit').addEventListener('click',()=>{if(window.__remote)return window.__remote.openPlayers();$('setup').hidden=false;renderList()});
@@ -441,13 +444,13 @@ function onResult(k){
     const st=stage();card={k,st,qi:drawIdx(st),a:me.name,b:partner.name};
     setTimeout(()=>{if(card)showCard({...card,q:L().stages[card.st].q[card.qi]})},650);
   }else{
-    toast(glyph(k),t('letterOf',{name:me.name})+' · '+(same.length===1?t('already',{names:joinNames([me.name,same[0].name])}):same.length?t('alreadyAll',{name:me.name}):t('noPair')));
+    toast(glyph(k),t('letterOf',{name:me.name})+(same.length?'':' · '+t('noPair')));
     next();
   }
 }
 function next(){
   turn++;
-  if(turn>=players.length){turn=0;round++;setTimeout(()=>showBetween({st:stg,canAct:true}),1400)}
+  if(turn>=players.length){turn=0;lap++;if(lap>=3){lap=0;round++;setTimeout(()=>showBetween({st:stg,rd:round-1,end:round>5,canAct:true}),1400)}}
   renderBar();
 }
 $('done').addEventListener('click',()=>{if(window.__remote)return window.__remote.send('done');$('card').hidden=true;card=null;next()});
