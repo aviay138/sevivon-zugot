@@ -182,7 +182,7 @@
     if (fresh.length) {
       const partner = fresh[Math.random() * fresh.length | 0]; cardsN++; rc++;
       sfx(true); burst();
-      const st = stg; card = { k, st, qi: drawIdx(st), a: me.name, b: partner.name, ca: me.ci, cb: partner.ci };
+      const st = stg; card = { k, st, qi: drawIdx(st), a: me.name, b: partner.name, ca: me.ci, cb: partner.ci, pr: [me, partner] };
       cardTimer = setTimeout(() => { if (card) showCard({ ...card, q: L().stages[card.st].q[card.qi] }); }, 350);
     } else {
       toast(glyph(k), t('letterOf', { name: me.name }) + ' · ' + t('noPair'));
@@ -195,7 +195,9 @@
   }
   $('done').addEventListener('click', () => {
     if (remote()) return window.__remote.send('done');
-    $('card').hidden = true; card = null; scene && scene.setLit(cardsN);
+    // the pair has used its letter: both start fresh, so the next spins bring other letters
+    if (card && card.pr) card.pr.forEach(p => { p.letter = null; });
+    $('card').hidden = true; card = null; scene && scene.setLit(cardsN); renderBar();
     if (cardsN >= 8) { lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: 0, rd: 5, end: true, canAct: true }), 700); renderBar(); } else next();
   });
   $('swap').addEventListener('click', () => {

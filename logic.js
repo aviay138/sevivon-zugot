@@ -162,6 +162,7 @@ const mayCloseCard = (s, by) => s.card && (s.card.g.includes(by) || by === s.hos
 function done(s, by, now) {
   if (s.phase !== 'card') return fail('phase');
   if (!mayCloseCard(s, by)) return fail('perm');
+  (s.card && s.card.g || []).forEach(pid => { const p = s.players.find(x => x.pid === pid); if (p) p.letter = null; });   // the pair has used its letter
   s.card = null; s.phase = 'playing';
   afterTurn(s);
   return { ok: true };
