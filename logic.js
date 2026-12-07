@@ -132,9 +132,11 @@ function spin(s, by, now, rnd = cryptoRnd) {
   if (s.phase !== 'playing') return fail('phase');
   const me = s.players[s.turn];
   if (!me || me.pid !== by) return fail('turn');
-  // the dreidel always lands on a letter another player holds, so every spin finds a partner (only the very first spin has none)
+  // most spins (70%) land on a letter another player holds; otherwise on a letter nobody holds, so letters vary
   const others = s.players.filter(p => p !== me && p.letter != null && p.letter >= 0);
-  const k = others.length ? others[others.length > 1 ? rnd(others.length) : 0].letter : rnd(4);
+  const heldL = [...new Set(others.map(p => p.letter))], freeL = [0, 1, 2, 3].filter(x => !heldL.includes(x));
+  const pool = heldL.length && (rnd(10) < 7 || !freeL.length) ? heldL : (freeL.length ? freeL : [0, 1, 2, 3]);
+  const k = pool[pool.length > 1 ? rnd(pool.length) : 0];
   me.letter = k;   // replaces this player's previous letter (from this round or an earlier one)
   s.seq++;
   s.turn++;

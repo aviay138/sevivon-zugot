@@ -79,3 +79,8 @@ window.SEV_CONTENT.en.ui.endText = 'All eight candles are lit. Thank you for pla
 
 window.SEV_CONTENT.he.ui.endT = 'מזל טוב! כל הנרות דולקים';
 window.SEV_CONTENT.en.ui.endT = 'Congratulations! All the candles are lit';
+
+window.SEV_CONTENT.he.ui.intro = 'מסובבים לפי התור. לרוב הסביבון נוחת על אות של שחקן אחר, והשניים מקבלים שאלה לשניכם. לפעמים הוא נוחת על אות אחרת, ואז עוברים הלאה. כל שאלה מדליקה נר. כשכל שמונת הנרות דולקים המשחק נגמר.';
+window.SEV_CONTENT.en.ui.intro = 'Take turns spinning. Most of the time the dreidel lands on a letter another player holds, and the two of you get a question. Sometimes it lands on another letter and play moves on. Each question lights a candle. When all eight candles are lit, the game ends.';
+window.SEV_CONTENT.he.ui.rules[1] = 'לרוב הסביבון נוחת על אות של שחקן אחר, ושניכם עונים על שאלה.';
+window.SEV_CONTENT.en.ui.rules[1] = 'Most spins land on another player’s letter, and you both answer a question.';

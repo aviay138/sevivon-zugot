@@ -243,7 +243,10 @@
     SND.SFX.spin();
     // always land on a letter another player holds, so the spin always finds a partner (only the very first spin has none)
     const held = players.filter((p, i) => i !== turn && p.letter != null).map(p => p.letter);
-    const k = held.length ? held[Math.random() * held.length | 0] : crypto.getRandomValues(new Uint32Array(1))[0] % 4;
+    const free = [0, 1, 2, 3].filter(x => !held.includes(x));
+    // most spins find a partner (70%), but a spin can also bring a letter nobody holds, so it is not always the same letter
+    const pool = held.length && (Math.random() < .7 || !free.length) ? held : (free.length ? free : [0, 1, 2, 3]);
+    const k = pool[Math.random() * pool.length | 0];
     if (scene) scene.spinTo(k, onResult); else flat(k, onResult);
   });
 
