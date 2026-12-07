@@ -91,7 +91,7 @@
     const el = $('toast'); el.textContent = '';
     if (letter) { const b = document.createElement('b'); b.textContent = letter; el.append(b); }
     const s = document.createElement('span'); s.textContent = msg; el.append(s);
-    el.classList.remove('off'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.add('off'), 3000);
+    el.classList.remove('off'); clearTimeout(toastT); toastT = setTimeout(() => el.classList.add("off"), 2200);
   }
   function setTitle(key, name) {
     const el = $('turn'); el.textContent = '';
@@ -175,7 +175,7 @@
       const partner = fresh[Math.random() * fresh.length | 0]; cardsN++;
       sfx(true); burst();
       const st = stg; card = { k, st, qi: drawIdx(st), a: me.name, b: partner.name, ca: me.ci, cb: partner.ci };
-      cardTimer = setTimeout(() => { if (card) showCard({ ...card, q: L().stages[card.st].q[card.qi] }); }, 700);
+      cardTimer = setTimeout(() => { if (card) showCard({ ...card, q: L().stages[card.st].q[card.qi] }); }, 350);
     } else {
       toast(glyph(k), t('letterOf', { name: me.name }) + ' · ' + t('noPair'));
       next();
@@ -185,7 +185,7 @@
     turn++;
     if (turn >= players.length) {
       turn = 0; lap++;
-      if (lap >= LAPS) { lap = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, rd: round - 1, end: round > 5, canAct: true }), 1600); }
+      if (lap >= LAPS) { lap = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, rd: round - 1, end: round > 5, canAct: true }), 700); }
       else lock = false;
     } else lock = false;
     renderBar();
@@ -228,8 +228,8 @@
     clearInterval(fbBusy);
     fbBusy = setInterval(() => {
       n++; $('fbl').textContent = glyph(Math.random() * 4 | 0); SND.SFX.tick(.1);
-      if (n > 14) { clearInterval(fbBusy); fb.classList.remove('spin'); $('fbl').textContent = glyph(k); moving = false; syncSpin(); SND.SFX.land(); cb(k); }
-    }, 110);
+      if (n > 9) { clearInterval(fbBusy); fb.classList.remove('spin'); $('fbl').textContent = glyph(k); moving = false; syncSpin(); SND.SFX.land(); cb(k); }
+    }, 90);
   }
   if (!scene) { cv.hidden = true; $('fb').hidden = false; $('fbl').textContent = glyph(0); toast('', t('noGl')); }
 
@@ -237,7 +237,7 @@
     SND.ac(); if (remote()) return window.__remote.spinClick();
     if (moving || lock || sheetOpen()) return;
     SND.SFX.spin();
-    if (scene) scene.kick((Math.random() < .5 ? -1 : 1) * (.45 + Math.random() * .25));
+    if (scene) scene.kick((Math.random() < .5 ? -1 : 1) * (.5 + Math.random() * .22));
     else flat(crypto.getRandomValues(new Uint32Array(1))[0] % 4, onResult);
   });
 

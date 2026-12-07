@@ -266,7 +266,7 @@
     if (r.newRound && !animating && st.ph === 'playing') {
       const n = r.newRound; r.newRound = 0;
       const sname = (I18N.C[I18N.lang].stages[st.sg] || {}).name || '';
-      setTimeout(() => { if (R === r) say(t('newRound', { n, s: st.sg + 1, stage: sname })); }, Date.now() - (r.spunAt || 0) < 3000 ? 2900 : 400);
+      setTimeout(() => { if (R === r) say(t('newRound', { n, s: st.sg + 1, stage: sname })); }, Date.now() - (r.spunAt || 0) < 1800 ? 1700 : 300);
     }
 
     // buttons
