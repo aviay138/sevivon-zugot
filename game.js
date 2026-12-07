@@ -32,7 +32,7 @@
   function showCard(c) { // {k, st, q, a, b, ca, cb, canAct, wait}
     const s = L().stages[c.st], was = !$('card').hidden;
     $('cl').textContent = glyph(c.k);
-    $('cc').textContent = t('stageN', { n: c.st + 1 }) + ' · ' + s.name;
+    $('cc').textContent = s.name;
     document.querySelectorAll('#steps i').forEach((e, i) => { e.className = i < c.st ? 'on' : i === c.st ? 'cur' : ''; });
     const who = $('who'); who.textContent = '';
     [[c.a, c.ca], [c.b, c.cb]].filter(x => x[0]).forEach(([n, ci], i) => {
@@ -55,7 +55,7 @@
     $('bt').textContent = t(c.end ? 'endT' : 'betweenT');
     const tr = $('track'); tr.textContent = '';
     S.forEach((_, i) => { if (i) { const l = document.createElement('span'); l.className = 'ln'; tr.append(l); } const n = document.createElement('span'); n.className = 'nd' + (i < c.st ? ' done' : i === c.st ? ' cur' : ''); n.textContent = i + 1; tr.append(n); });
-    $('bc').textContent = t('roundOf', { n: Math.min(c.rd || 1, 5) }) + ' · ' + S[c.st].name;
+    $('bc').textContent = c.end ? t('hudLine', { r: 8 }) : t('roundOf', { n: Math.min(c.rd || 1, 5) }) + ' · ' + S[c.st].name; tr.hidden = !!c.end;
     if (c.end) {
       $('bp').textContent = t('endText'); $('bp').hidden = false; $('bnext').hidden = true; brep.textContent = t('newGame'); brep.dataset.end = '1';
       $('bacts').hidden = false; $('bwait').hidden = true;
@@ -98,10 +98,9 @@
     if (name === undefined) { el.textContent = t(key); return; }
     const [a, b] = t(key, {}).split('{name}'); const em = document.createElement('em'); em.textContent = name; el.append(a, em, b || '');
   }
-  function hud(r, s) { // round and stage; null hides it
+  function hud(r) { // lit candles; null hides it
     const h = $('hud'); if (r == null) { h.hidden = true; return; }
-    h.hidden = false; $('hudt').textContent = t('hudLine', { r: Math.min(r, 5), s: s + 1, stage: L().stages[s].name }); h.title = t('stageDots', { n: s + 1 });
-    document.querySelectorAll('#hudd i').forEach((e, i) => { e.className = i < s ? 'on' : i === s ? 'cur' : ''; });
+    h.hidden = false; $('hudt').textContent = t('hudLine', { r: Math.min(r, 8) }); $('hudd').hidden = true;
   }
 
   /* ---------- the game state (single device) ---------- */
@@ -142,7 +141,7 @@
     const box = $('players'); box.textContent = '';
     players.forEach((p, i) => { box.append(pill({ name: p.name, letter: p.letter, ci: p.ci, now: i === turn && started, pop: p.pop })); p.pop = false; });
     if (started && players[turn]) setTitle('turnOf', players[turn].name); else setTitle('title');
-    started ? hud(round, stg) : hud(null);
+    started ? hud(cardsN) : hud(null);
     if (!started && $('turn').textContent === '') setTitle('title');
     syncSpin();
   }
@@ -182,17 +181,13 @@
     }
   }
   function next() {
-    turn++;
-    if (turn >= players.length) {
-      turn = 0; lap++;
-      if (lap >= LAPS && (rc > 0 || lap >= 3)) { lap = 0; rc = 0; round++; lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: stg, rd: round - 1, end: round > 5, canAct: true }), 700); }
-      else lock = false;
-    } else lock = false;
+    turn = (turn + 1) % players.length; lock = false;
     renderBar();
   }
   $('done').addEventListener('click', () => {
     if (remote()) return window.__remote.send('done');
-    $('card').hidden = true; card = null; scene && scene.setLit(cardsN); next();
+    $('card').hidden = true; card = null; scene && scene.setLit(cardsN);
+    if (cardsN >= 8) { lock = true; clearTimeout(betweenTimer); betweenTimer = setTimeout(() => showBetween({ st: 0, rd: 5, end: true, canAct: true }), 700); renderBar(); } else next();
   });
   $('swap').addEventListener('click', () => {
     if (remote()) return window.__remote.send('swap');
@@ -237,8 +232,10 @@
     SND.ac(); if (remote()) return window.__remote.spinClick();
     if (moving || lock || sheetOpen()) return;
     SND.SFX.spin();
-    if (scene) scene.kick((Math.random() < .5 ? -1 : 1) * (.5 + Math.random() * .22));
-    else flat(crypto.getRandomValues(new Uint32Array(1))[0] % 4, onResult);
+    // always land on a letter another player holds, so the spin always finds a partner (only the very first spin has none)
+    const held = players.filter((p, i) => i !== turn && p.letter != null).map(p => p.letter);
+    const k = held.length ? held[Math.random() * held.length | 0] : crypto.getRandomValues(new Uint32Array(1))[0] % 4;
+    if (scene) scene.spinTo(k, onResult); else flat(k, onResult);
   });
 
   /* remote play: the room picks the letter, every screen spins the dreidel to land on it */

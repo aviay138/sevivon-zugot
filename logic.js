@@ -33,7 +33,8 @@ function newRoom(id, now, ttl = JOIN_TTL, lang = 'he') {
 }
 
 /** one stage per round: 1 about yourself, 2 what connects you, 3 Israel, 4 the world (and it stays on 4) */
-const stageOf = s => Math.min(Math.max(s.stage || 0, 0), STAGES - 1);
+const stageOf = s => 0;   // every question is about the partner
+const CANDLES = 8;   // the game ends when all eight candles are lit
 const pairKey = (a, b) => (a < b ? a + '|' + b : b + '|' + a);
 
 const joinOpen = (s, now) => now < s.joinUntil;
@@ -93,7 +94,7 @@ function disconnect(s, pid, now) {
 // after the last player the next round starts right away: no stop, the first player just spins again.
 // letters are kept (each player's letter stays until they spin again), so they still match in the new round.
 const ROUNDS = 5, LAPS = 1;   // a round is one spin for every player
-function afterTurn(s) { if (s.turn >= s.players.length) { s.lap = (s.lap || 0) + 1; s.turn = 0; if (s.lap >= LAPS && ((s.rc || 0) > 0 || s.lap >= 3)) { s.lap = 0; s.rc = 0; nextRound(s); } } }
+function afterTurn(s) { if (s.turn >= s.players.length) s.turn = 0; if (!s.card && s.pairs.length >= CANDLES) { s.phase = 'ended'; s.between = false; } }
 function nextRound(s) { s.turn = 0; s.round++; s.phase = s.round > ROUNDS ? 'ended' : 'between'; s.between = s.phase === 'between'; }
 
 /** take a player out: turn order, the open card and the host role all follow */
@@ -131,7 +132,9 @@ function spin(s, by, now, rnd = cryptoRnd) {
   if (s.phase !== 'playing') return fail('phase');
   const me = s.players[s.turn];
   if (!me || me.pid !== by) return fail('turn');
-  const k = rnd(4);
+  // the dreidel always lands on a letter another player holds, so every spin finds a partner (only the very first spin has none)
+  const others = s.players.filter(p => p !== me && p.letter != null && p.letter >= 0);
+  const k = others.length ? others[others.length > 1 ? rnd(others.length) : 0].letter : rnd(4);
   me.letter = k;   // replaces this player's previous letter (from this round or an earlier one)
   s.seq++;
   s.turn++;

@@ -260,7 +260,7 @@
       const c = st.L && st.L[i], has = c && c !== '.';
       box.append(sev.pill({ name, letter: has ? +c : null, ci: i, now: pid === st.cur && st.ph === 'playing', off: !on, me: pid === me }));
     });
-    sev.hud(st.ph === 'lobby' ? null : st.rd, st.sg);
+    sev.hud(st.ph === 'lobby' ? null : st.pc);
     sev.setLit(Math.min(8, st.ph === 'card' ? Math.max(0, st.pc - 1) : st.pc), r.first !== false); r.first = false;
     // a new round (and stage) started: say so, after the result of the last spin
     if (r.newRound && !animating && st.ph === 'playing') {
