@@ -1,522 +1,571 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>סביבון זוגות</title>
-<meta name="description" content="משחק סביבון לשניים או יותר, על מכשיר אחד או כל אחד מהטלפון שלו.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>משחק הסביבון · האור שלנו פורץ החוצה</title>
+<meta name="description" content="משחק סביבון תלת־ממדי בחינם לחנוכה, לכל המשפחה ולחברים. מסובבים לפי התור, ומי שנופלים על אותה אות מקבלים שאלה משותפת, בארבעה שלבים: על עצמי, מה שמחבר, ישראל והעולם. בעברית או באנגלית, בלי הרשמה, עובד גם בלי אינטרנט.">
+<meta name="theme-color" content="#070b1a">
+<link rel="canonical" href="https://aviay138.github.io/sevivon-zugot/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:title" content="משחק הסביבון 🕎 האור שלנו פורץ החוצה">
+<meta property="og:description" content="סביבון תלת־ממדי לחנוכה: מי שנופלים על אותה אות מקבלים שאלה משותפת. בעברית או באנגלית, חינם, בלי הרשמה.">
+<meta property="og:url" content="https://aviay138.github.io/sevivon-zugot/">
+
+
+<link rel="stylesheet" href="fonts.css">
 <style>
-:root{--bg:#10163a;--bg2:#1b2456;--card:#222c66;--gold:#f6c64b;--gold2:#ffe49a;--ink:#f4f1ff;--mute:#a9b0dd;--ok:#5de3b0;--bad:#ff7a8a}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.7;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 78% 12%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 8%,#ffe49acc 50%,transparent 51%),radial-gradient(1px 1px at 90% 40%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 8% 55%,#fff7 50%,transparent 51%),radial-gradient(1.5px 1.5px at 62% 30%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 25% 72%,#fff6 50%,transparent 51%),radial-gradient(1px 1px at 85% 80%,#fff6 50%,transparent 51%)}
-.wrap{position:relative}
-.menorah{display:block;margin:0 auto 8px;width:min(300px,86%);height:auto}
-.fl{transform-origin:center bottom;animation:fl 1.4s ease-in-out infinite alternate}
-@keyframes fl{from{transform:scale(1,1)}to{transform:scale(.88,1.1)}}
-@media (prefers-reduced-motion:reduce){.fl{animation:none}}
-.kind{display:inline-block;border-radius:999px;padding:2px 12px;font-size:.85rem;margin-bottom:4px;background:#5b2d82;color:#ffe9ff}
-.qbox button.go{background:var(--gold);color:#2a2000;text-align:center}
-body{font-family:"Segoe UI",Arial,"Noto Sans Hebrew",sans-serif;color:var(--ink);background:radial-gradient(1200px 600px at 50% -10%,#2c3a86 0,var(--bg) 60%) fixed;line-height:1.5}
-.wrap{max-width:560px;margin:0 auto;padding:20px 16px 48px}
-h1{font-size:2rem;margin:8px 0 2px;text-align:center;color:var(--gold2)}
-.sub{text-align:center;color:var(--mute);margin:0 0 20px}
-.card{background:var(--card);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 24px #0006}
-h2{margin:0 0 10px;font-size:1.15rem}
-button{font:inherit;cursor:pointer;border:0;border-radius:14px;padding:12px 18px;background:var(--gold);color:#2a2000;font-weight:700;min-height:48px}
-button.sec{background:#364186;color:var(--ink)}
-button.big{width:100%;font-size:1.15rem}
-button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold2);outline-offset:2px}
-.menu button{display:block;width:100%;margin:10px 0;text-align:right;padding:16px}
-.menu small{display:block;font-weight:400;opacity:.8}
-input,textarea{font:inherit;width:100%;border-radius:12px;border:2px solid #3a4690;background:#161d4a;color:var(--ink);padding:10px 12px}
-textarea{min-height:96px;direction:ltr;font-size:.8rem;word-break:break-all}
-label{display:block;margin:10px 0 4px;color:var(--mute);font-size:.95rem}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row>*{flex:1}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
-.chip{background:#364186;color:var(--ink);padding:8px 12px;min-height:40px;font-weight:600}
-.players{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-.pl{background:#161d4a;border-radius:16px;padding:12px;text-align:center;border:3px solid transparent;transition:.2s}
-.pl.turn{border-color:var(--gold);box-shadow:0 0 18px #f6c64b55}
-.pl .n{font-weight:700}.pl .c{font-size:1.8rem;color:var(--gold2)}
-.pl .me{font-size:.8rem;color:var(--ok)}
-.stage{text-align:center}
-.pot{font-size:1.1rem;color:var(--mute)}.pot b{color:var(--gold2);font-size:1.6rem}
-.top{perspective:700px;height:190px;display:flex;align-items:center;justify-content:center}
-.scene{width:200px;height:200px;perspective:620px;position:relative}
-.tilt{position:absolute;left:50%;top:14px;transform-style:preserve-3d;transform:rotateX(-14deg)}
-.dd{position:relative;width:0;height:0;transform-style:preserve-3d}
-.dd .f,.dd .c,.dd .h{position:absolute;backface-visibility:hidden}
-.dd .f{left:-40px;top:30px;width:80px;height:80px;display:flex;align-items:center;justify-content:center;font:800 46px Arial,sans-serif;color:#3a2a00;background:linear-gradient(135deg,#ffe49a,#e0ac33);border:2px solid #b98a1f;border-radius:6px}
-.dd .c{left:-40px;top:110px;width:80px;height:99px;transform-origin:50% 0;clip-path:polygon(0 0,100% 0,50% 100%);background:linear-gradient(180deg,#e9b93e,#8e6713)}
-.dd .h{left:-6px;top:4px;width:12px;height:28px;background:linear-gradient(90deg,#9a7217,#f0c850,#9a7217);border-radius:4px}
-@keyframes bob{from{transform:translateY(0) rotateX(-14deg)}to{transform:translateY(-6px) rotateX(-14deg)}}
-.idle .tilt{animation:bob 2s ease-in-out infinite alternate}
-@media (prefers-reduced-motion:reduce){.idle .tilt{animation:none}}
-.res{min-height:3.4em;font-size:1.1rem;font-weight:600}
-.res .l{display:inline-block;font-size:1.8rem;color:var(--gold)}
-.log{color-scheme:dark;max-height:150px;overflow:auto;font-size:.9rem;color:var(--mute);padding:0;margin:0;list-style:none}
-.log li{padding:3px 0;border-bottom:1px solid #ffffff14}
-.status{padding:8px 12px;border-radius:12px;background:#161d4a;margin:8px 0;font-size:.95rem}
-.ok{color:var(--ok)}.bad{color:var(--bad)}
-.legend{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;font-size:.9rem;color:var(--mute)}
-.legend b{color:var(--gold)}
-.hidden{display:none!important}
-.back{background:none;color:var(--mute);padding:6px 0;min-height:36px;font-weight:600}
-ol.rules{padding-inline-start:20px;margin:6px 0;color:var(--ink)}ol.rules li{margin:6px 0}.k{color:var(--gold);font-weight:800}
-.qbox{margin:6px 0 12px;text-align:center}.qbox .qt{font-size:1.15rem;font-weight:700;margin:6px 0 12px}.qbox button{display:block;width:100%;margin:8px 0;text-align:right;background:#364186;color:var(--ink)}.qbox button.good{background:#1f8f66;color:#fff}.qbox button.badc{background:#a63a4b;color:#fff}.stagepill{display:inline-block;background:#161d4a;color:var(--gold2);border-radius:999px;padding:2px 12px;font-size:.9rem;margin-bottom:6px}
-ol.steps{padding-inline-start:20px;margin:6px 0}
+:root{
+  color-scheme:dark;
+  --ink:#070b1a;--night:#0c1330;--text:#f6f1e7;--muted:rgba(246,241,231,.68);--faint:rgba(246,241,231,.42);
+  --gold:#ffcf6e;--gold2:#f2a73a;--glow:rgba(255,196,92,.55);
+  --line:rgba(255,226,170,.16);--line2:rgba(255,226,170,.3);
+  --glass:rgba(9,14,34,.58);--panel:rgba(13,19,44,.94);
+  --r:18px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;font-family:Rubik,system-ui,sans-serif;color:var(--text);-webkit-font-smoothing:antialiased;
+  background:radial-gradient(60% 46% at 50% 54%,rgba(255,186,84,.30),rgba(255,186,84,0) 70%),radial-gradient(120% 80% at 50% 0%,#141d47 0%,#0a1028 55%,var(--ink) 100%)}
+button,input{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.rules{margin:0 0 4px;padding:0;list-style:none;display:grid;gap:6px;counter-reset:rl}
+.rules li{counter-increment:rl;display:flex;gap:10px;align-items:baseline;font-size:14.5px;line-height:1.45;color:var(--muted)}
+.rules li::before{content:counter(rl);flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:rgba(255,226,170,.12);color:var(--gold);font-weight:800;font-size:12px;translate:0 2px}
+#known{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+#known .kn{border:1px dashed var(--line2);background:none;color:var(--muted);border-radius:99px;min-height:34px;padding:0 12px;font-size:14px;cursor:pointer}
+#known .kn:hover{color:var(--text);border-color:var(--gold)}
+#between .box>p{text-align:center}#between .acts{display:grid;gap:8px;margin-top:6px}#between .chip{display:flex;justify-content:center;width:max-content;margin:0 auto 12px}
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>🕎 סביבון זוגות</h1>
-<p class="sub">נס גדול היה שם, ועכשיו גם משחקים בזוגות</p>
-<svg class="menorah" id="menorahHome" viewBox="0 -12 300 132" aria-hidden="true"></svg>
+<style>
+/* the light: soft rays turning slowly behind the dreidel, brighter when two players match */
+#rays{position:fixed;left:50%;top:54%;width:220vmax;height:220vmax;translate:-50% -50%;pointer-events:none;opacity:.5;
+  background:repeating-conic-gradient(from 0deg,rgba(255,214,140,.16) 0deg 3deg,rgba(255,214,140,0) 3deg 15deg);
+  -webkit-mask:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.55) 22%,transparent 62%);mask:radial-gradient(closest-side,#000 0%,rgba(0,0,0,.55) 22%,transparent 62%);
+  animation:turn 140s linear infinite;transition:opacity .8s var(--ease),scale .8s var(--ease)}
+body.burst #rays{opacity:1;scale:1.12;transition-duration:.25s}
+@keyframes turn{to{rotate:360deg}}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 
-<section id="home">
-  <div class="card" id="rulesCard">
-    <h2>החוקים, ממש בקצרה</h2>
-    <ol class="rules">
-      <li><b>כל תור מתחיל בשאלה.</b> שאלת חנוכה: עונים נכון והסביבון שלך, טועים והתור עובר. באמצע כל שלב יש שאלת היכרות: עונים בכנות, ואז מסובבים.</li>
-      <li><b>הסביבון:</b> <span class="k">נ</span> כלום, <span class="k">ג</span> לוקחים את כל הקופה, <span class="k">ה</span> חצי מהקופה, <span class="k">ש</span> מוסיפים 1 לקופה.</li>
-      <li><b>כסף:</b> כולם מכניסים 1 לקופה בהתחלה ושוב כשהיא מתרוקנת. נגמרו המטבעות? יוצאים.</li>
-      <li><b>שלבים:</b> כל 3 שאלות נגמר שלב. בוחרים: שלב הבא (שאלות קשות יותר) או לחזור על השלב, כמה פעמים שרוצים.</li>
-      <li><b>מנצח:</b> האחרון שנשאר במשחק.</li>
-    </ol>
-  </div>
-  <div class="card menu">
-    <h2>איך משחקים?</h2>
-    <button id="goLocal">על מכשיר אחד<small>2 עד 6 שחקנים מעבירים את הטלפון ביניהם</small></button>
-    <button id="goOnline" class="sec">כל אחד מהטלפון שלו<small>מזמינים חבר בקוד חיבור, בלי הרשמה</small></button>
-  </div>
-  <div class="card" id="friendsCard">
-    <h2>כבר שיחקת איתם</h2>
-    <p style="margin:0;color:var(--mute)" id="friendsHint">אחרי משחק הם יישמרו כאן במכשיר הזה, ואפשר להוסיף אותם בנגיעה.</p>
-    <div class="chips" id="friendsList"></div>
-  </div>
-  </section>
+header{position:fixed;top:0;inset-inline:0;padding:calc(env(safe-area-inset-top) + 12px) 14px 0;text-align:center;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:center;min-height:34px;position:relative}
+.eyebrow{margin:0;font-size:12px;font-weight:600;letter-spacing:.14em;color:var(--gold);opacity:.9;text-shadow:0 0 18px var(--glow)}
+html[lang=he] .eyebrow{letter-spacing:.02em;word-spacing:.32em;font-size:13.5px}
+.langsw{position:absolute;inset-inline-end:0;top:0;display:flex;gap:2px;padding:3px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px);pointer-events:auto}
+.langsw button{display:grid;place-items:center;width:38px;height:28px;border:0;border-radius:99px;background:none;cursor:pointer;opacity:.5;transition:opacity .2s,background .2s}
+.langsw button[aria-pressed=true]{opacity:1;background:rgba(255,226,170,.14);box-shadow:inset 0 0 0 1px var(--line2)}
+.langsw button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.flag{display:block;width:22px;height:16px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
+body.remote .langsw{display:none}
+#turn{margin:8px 0 0;font-weight:800;font-size:clamp(26px,7.2vw,42px);line-height:1.05;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+#turn em{font-style:normal;background:linear-gradient(180deg,#fff2cc,var(--gold) 55%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px rgba(255,190,80,.35))}
+.hint{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+#players{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px}
+.pl{display:flex;align-items:center;gap:8px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:99px;padding:3px 4px;padding-inline-start:12px;font-size:14px;transition:border-color .3s,box-shadow .3s}
+.pl.now{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,207,110,.14),0 0 22px rgba(255,190,80,.25)}
+.pl i{font-style:normal;font-weight:800;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(255,226,170,.1);color:var(--gold);font-size:15px}
+.pl i.none{color:var(--faint);font-weight:400}
+body.remote #players{max-height:94px;overflow-y:auto;pointer-events:auto;overscroll-behavior:contain;padding:2px}
+body.remote .pl.off{opacity:.45}
 
-<section id="setup" class="hidden">
-  <button class="back" id="b1">→ חזרה</button>
-  <div class="card">
-    <h2>מי משחק?</h2>
-    <div id="nameInputs"></div>
-    <div class="row" style="margin-top:12px">
-      <button class="sec" id="addP">+ שחקן</button>
-      <button class="sec" id="remP">− שחקן</button>
+#toast{position:fixed;inset-inline:0;bottom:var(--fh,150px);margin:0 auto;width:max-content;max-width:calc(100% - 28px);display:flex;align-items:center;gap:12px;padding:10px 18px;border-radius:16px;background:rgba(9,14,34,.86);border:1px solid var(--line);backdrop-filter:blur(12px);font-size:16px;line-height:1.35;pointer-events:none;transition:opacity .3s,translate .3s var(--ease);z-index:4;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+#toast b{font-weight:800;font-size:28px;line-height:1;color:var(--gold);text-shadow:0 0 16px var(--glow)}
+#toast.off{opacity:0;translate:0 8px}
+
+footer{position:fixed;bottom:0;inset-inline:0;padding:0 14px calc(env(safe-area-inset-bottom) + 10px);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+.spinhint{flex-basis:100%;margin:0 0 2px;text-align:center;font-size:13.5px;line-height:1.3;pointer-events:none;color:var(--muted)}
+.spinhint span{display:inline-block;padding:5px 14px;border-radius:99px;background:var(--glass);backdrop-filter:blur(10px);border:1px solid var(--line)}
+.spinhint span[hidden]{display:none}
+.spinhint b{color:var(--gold);font-weight:800}
+.credit{flex-basis:100%;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px;font-size:12px;color:var(--faint)}
+.credit a{color:var(--muted);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:99px;border:1px solid var(--line);transition:color .2s,border-color .2s}
+.credit a:hover,.credit a:focus-visible{color:var(--text);border-color:var(--line2);outline:none}
+.credit img{display:block;width:18px;height:18px;border-radius:50%;background:rgba(251,243,224,.9);padding:2px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;border:0;border-radius:14px;min-height:48px;padding:0 20px;cursor:pointer;text-decoration:none;color:var(--text);transition:transform .15s var(--ease),box-shadow .2s,background .2s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn[hidden]{display:none}
+.btn:disabled{opacity:.4;cursor:default;transform:none}
+.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.gold{background:linear-gradient(180deg,#ffe29a,var(--gold) 45%,var(--gold2));color:#2a1800;font-weight:800;box-shadow:0 8px 28px rgba(255,170,60,.38),inset 0 1px 0 rgba(255,255,255,.6)}
+.gold:not(:disabled):hover{box-shadow:0 10px 34px rgba(255,170,60,.5),inset 0 1px 0 rgba(255,255,255,.6)}
+.ghost{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(10px)}
+.ghost:hover{border-color:var(--line2)}
+#spin{min-width:136px;font-size:19px;border-radius:16px;min-height:54px}
+footer .ghost{min-height:46px;padding:0 15px;font-size:15px}
+.icon{width:46px;padding:0!important}
+@media (max-width:380px){footer{gap:6px;padding-inline:8px}footer .ghost{padding:0 11px;font-size:14px}#spin{min-width:112px}}
+.add{background:rgba(255,226,170,.1);border:1px solid var(--line2);color:var(--gold)}
+.soft{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--muted)}
+.wa{background:#25d366;color:#04361b;font-weight:700}
+.full{width:100%}
+
+/* sheets */
+.sheet{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:rgba(4,7,20,.62);backdrop-filter:blur(6px);z-index:5}
+.sheet[hidden]{display:none}
+.box{position:relative;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;background:linear-gradient(180deg,rgba(22,30,64,.97),var(--panel));border:1px solid var(--line);border-radius:24px;padding:26px 22px 20px;box-shadow:0 30px 90px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);animation:rise .4s var(--ease);scrollbar-width:thin}
+.box::before{content:'';position:absolute;top:0;left:50%;translate:-50% 0;width:62%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);box-shadow:0 0 18px 2px rgba(255,190,80,.5)}
+@keyframes rise{from{transform:translateY(18px) scale(.98);opacity:0}}
+.box h2{margin:0 0 6px;font-weight:800;font-size:30px;line-height:1.1;text-align:center;letter-spacing:-.01em}
+.box .eyebrow{text-align:center;margin-bottom:8px;color:var(--gold)}
+.box .intro{text-align:start;font-size:14.5px;margin-bottom:10px}
+.box p{margin:0 0 14px;font-size:15.5px;line-height:1.55;color:var(--muted)}
+.box>p{text-align:center}
+.sec{margin:18px 0 8px;font-size:12px;font-weight:700;letter-spacing:.1em;color:var(--faint);text-transform:uppercase}
+html[lang=he] .sec{letter-spacing:0;font-size:13px}
+
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 6px}
+.mode{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:start;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.mode .flag{width:28px;height:20px}
+.mode b{font-size:16px;font-weight:700}
+.mode small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.mode[aria-pressed=true]{border-color:var(--gold);background:rgba(255,207,110,.08);box-shadow:0 0 0 3px rgba(255,207,110,.12)}
+.mode:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.stages{list-style:none;margin:0 0 4px;padding:0;display:grid;gap:6px;counter-reset:st}
+.stages li{display:grid;grid-template-columns:30px 1fr;gap:1px 12px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,226,170,.08)}
+.stages li::before{counter-increment:st;content:counter(st);grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;font-weight:800;font-size:14px;color:#2a1800;background:linear-gradient(180deg,#ffe29a,var(--gold2))}
+.stages b{font-size:15px;font-weight:700}
+.stages span{font-size:13px;color:var(--muted)}
+
+.row{display:flex;gap:8px}
+.row input,#rbody input{flex:1;font-size:16px;padding:0 14px;min-height:48px;border:1px solid var(--line2);border-radius:14px;background:rgba(0,0,0,.25);color:var(--text)}
+.row input::placeholder{color:var(--faint)}
+#plist{list-style:none;margin:12px 0 16px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+#plist li{display:flex;align-items:center;gap:2px;background:rgba(255,226,170,.08);border:1px solid var(--line);border-radius:99px;padding:2px 2px 2px 0;padding-inline-start:14px;font-size:15px}
+#plist button{border:0;background:none;font-size:18px;width:34px;height:34px;border-radius:50%;cursor:pointer;color:var(--muted)}
+#plist button:hover{color:var(--text);background:rgba(255,255,255,.06)}
+#plist .empty{background:none;border:0;color:var(--faint);padding:0;font-size:14px}
+.stack{display:grid;gap:8px}
+
+/* the card: the letter glows, the light breaks out of it */
+#card .box{text-align:center;padding-top:30px}
+.glyph{position:relative;display:grid;place-items:center;width:112px;height:112px;margin:0 auto 6px}
+.glyph::before{content:'';position:absolute;inset:-46px;border-radius:50%;background:repeating-conic-gradient(rgba(255,214,140,.28) 0 4deg,transparent 4deg 18deg);-webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent);animation:turn 30s linear infinite}
+.glyph::after{content:'';position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,100,.45),rgba(255,200,100,0) 70%)}
+.glyph span{position:relative;z-index:1;font-family:'Suez One',Rubik,serif;font-size:76px;line-height:1;background:linear-gradient(180deg,#fff4d6,var(--gold) 50%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(255,170,60,.45))}
+.chip{display:inline-flex;align-items:center;gap:8px;margin:0 0 10px;padding:5px 12px;border-radius:99px;font-size:13px;font-weight:600;color:var(--gold);border:1px solid var(--line2);background:rgba(255,207,110,.07)}
+#who{margin:0 0 4px;font-size:20px;font-weight:800;color:var(--text)}
+#lead{margin:0 0 14px;font-size:14px;color:var(--muted)}
+#q{margin:0 0 20px;font-size:22px;line-height:1.42;font-weight:600;color:var(--text);text-wrap:balance}
+#cwait{font-size:14px;margin:4px 0 0}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts .btn{flex:1 1 auto;white-space:nowrap;padding:0 14px}
+#card .acts[hidden]{display:none}
+
+/* share + remote */
+.shurl{direction:ltr;text-align:center;font-size:14px;margin:0 0 14px}
+.rlink{direction:ltr;text-align:center;font-size:13px;margin:0 0 10px;word-break:break-all;user-select:all;color:var(--muted)}
+.rnote{font-size:14px!important;text-align:center}
+.rerr{color:#ff8a7a;font-size:14px;text-align:center;margin:8px 0 0;min-height:1em}
+.rlist{list-style:none;margin:8px 0 14px;padding:4px;display:grid;gap:4px;max-height:min(38vh,300px);overflow-y:auto;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:14px;overscroll-behavior:contain}
+.rlist li{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.04);border-radius:10px;padding:6px 10px;font-size:15px;min-height:40px}
+.rlist li .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rlist li.off .nm{opacity:.45}
+.rlist .tag{font-size:11.5px;color:var(--gold);border:1px solid var(--line2);border-radius:99px;padding:2px 8px}
+.rlist .tag.me{color:#8ef0b8;border-color:rgba(142,240,184,.35)}
+.rlist button{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);border-radius:99px;min-height:30px;padding:0 12px;font-size:13px;font-weight:600;cursor:pointer}
+.rcount{font-size:13px;text-align:center;margin:10px 0 0}
+.rbtns{display:grid;gap:8px;margin-top:6px}
+#rskip[hidden]{display:none}
+#rbody form{margin-bottom:6px}
+</style>
+<div id="rays" aria-hidden="true"></div>
+<canvas id="c" data-ta="canvas"></canvas>
+<header>
+  <div class="top">
+    <p class="eyebrow" data-t="tagline"></p>
     </div>
-    <div class="chips" id="friendsSetup"></div>
-    <button class="big" id="startLocal" style="margin-top:16px">מתחילים</button>
-  </div>
-</section>
+  <h1 id="turn"></h1>
+  <span class="hint" data-t="swipe"></span>
+  <div id="players"></div>
+</header>
+<div id="toast" class="off" role="status" aria-live="polite"></div>
+<footer>
+  <p class="spinhint" id="shint"><span id="shint1"></span><span id="shint2" hidden></span></p>
+  <button class="btn gold" id="spin" type="button" data-t="spin"></button>
+  <button class="btn ghost" id="edit" type="button" data-t="players"></button>
+  <button class="btn ghost icon" id="share" type="button" data-ta="share" data-tt="share"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <button class="btn ghost" id="rskip" type="button" hidden data-t="skip"></button>
+  <div class="credit"><img src="dida-logo.svg" alt="" width="18" height="18"><span>פותח על ידי <bdi>Dida Systems</bdi> · ידידיה</span></div>
+</footer>
 
-<section id="online" class="hidden">
-  <button class="back" id="b2">→ חזרה</button>
-  <div class="card">
-    <label for="myName">השם שלך</label>
-    <input id="myName" maxlength="14" placeholder="למשל: אביחי">
-    <div class="row" style="margin-top:14px">
-      <button id="hostBtn">אני מזמין</button>
-      <button class="sec" id="joinBtn">קיבלתי הזמנה</button>
+<div class="sheet" id="setup">
+  <div class="box">
+    <p class="eyebrow" data-t="tagline"></p>
+    <h2 data-t="title"></h2>
+    <div class="sec" data-t="players"></div>
+    <form class="row" id="addf">
+      <input id="name" maxlength="18" autocomplete="off" data-tp="namePh" data-ta="namePh">
+      <button class="btn add" type="submit" data-t="add"></button>
+    </form>
+    <ul id="plist"></ul>
+    <div id="knownBox" hidden><div class="sec" data-t="known"></div><div id="known"></div></div>
+    <div class="stack">
+      <button class="btn gold full" id="go" type="button" data-t="go"></button>
+      <button class="btn add full" id="remote" type="button" data-t="remote"></button>
+      <button class="btn soft full" id="share2" type="button" data-t="shareGame"></button>
     </div>
+    <div class="sec" data-t="rulesTitle"></div>
+    <ul class="rules" id="rules"></ul>
+    <div class="sec" data-t="stagesTitle"></div>
+    <ol class="stages" id="stages"></ol>
+    <div class="credit"><img src="dida-logo.svg" alt="" width="18" height="18"><span>פותח על ידי <bdi>Dida Systems</bdi> · ידידיה</span></div>
   </div>
-  <div class="card hidden" id="hostBox">
-    <h2>מזמינים חבר</h2>
-    <ol class="steps"><li>שולחים לחבר את קוד ההזמנה.</li><li>הוא מדביק אותו אצלו ושולח לך קוד תשובה.</li><li>מדביקים כאן את התשובה ולוחצים חיבור.</li></ol>
-    <label>קוד הזמנה (שלח לחבר)</label>
-    <textarea id="offerOut" readonly></textarea>
-    <button class="sec" id="copyOffer" style="margin-top:8px;width:100%">העתקה</button>
-    <label>קוד תשובה מהחבר</label>
-    <textarea id="answerIn"></textarea>
-    <button class="big" id="connectBtn" style="margin-top:8px">חיבור</button>
-  </div>
-  <div class="card hidden" id="joinBox">
-    <h2>מצטרפים למשחק</h2>
-    <label>קוד הזמנה שקיבלת</label>
-    <textarea id="offerIn"></textarea>
-    <button class="big" id="makeAnswer" style="margin-top:8px">יצירת תשובה</button>
-    <div id="ansWrap" class="hidden">
-      <label>קוד תשובה (שלח למזמין)</label>
-      <textarea id="answerOut" readonly></textarea>
-      <button class="sec" id="copyAns" style="margin-top:8px;width:100%">העתקה</button>
-    </div>
-  </div>
-  <div class="status hidden" id="netStatus"></div>
-</section>
-
-<section id="game" class="hidden">
-  <div class="card stage" id="stage">
-    <svg class="menorah" id="menorah" viewBox="0 -12 300 132" aria-hidden="true"></svg>
-    <div class="stagepill" id="stagePill">שלב 1</div>
-    <div class="pot">קופה: <b id="pot">0</b></div>
-    <div class="top"><div class="scene"><div class="tilt"><div class="dd" id="dd"></div></div></div></div>
-    <div class="res" id="res" aria-live="polite">מוכנים לסיבוב</div>
-    <div class="qbox hidden" id="qBox"><div class="qt" id="qText"></div><div id="qOpts"></div></div>
-    <button class="big" id="spinBtn">סובבו!</button>
-    <div class="qbox hidden" id="stageBox"><div class="qt" id="stageMsg"></div>
-      <button id="nextStage" style="background:var(--gold);color:#2a2000">לשלב הבא (שאלות קשות יותר)</button>
-      <button id="repStage">לחזור על השלב</button></div>
-    <div class="status hidden" id="turnNote"></div>
-  </div>
-  <div class="card"><div class="players" id="players"></div></div>
-  <div class="card"><h2>מה קרה</h2><ul class="log" id="log"></ul></div>
-  <div class="card hidden" id="endCard">
-    <h2 id="winner"></h2>
-    <button class="big" id="again">משחק חדש</button>
-    <button class="back" id="toHome" style="width:100%;margin-top:8px">לתפריט</button>
-  </div>
-  <button class="back" id="leave">יציאה מהמשחק</button>
-</section>
-<footer id="badgeSlot" aria-hidden="true"></footer>
 </div>
 
+<div class="sheet" id="card" hidden>
+  <div class="box" role="dialog" aria-labelledby="q">
+    <div class="glyph" aria-hidden="true"><span id="cl"></span></div>
+    <span class="chip" id="cc"></span>
+    <p id="who"></p>
+    <p id="lead"></p>
+    <p id="q"></p>
+    <p id="cwait" hidden></p>
+    <div class="acts">
+      <button class="btn gold" id="done" type="button" data-t="done"></button>
+      <button class="btn soft" id="swap" type="button" data-t="swap"></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="between" hidden>
+  <div class="box" role="dialog" aria-labelledby="bt">
+    <h2 id="bt"></h2>
+    <span class="chip" id="bc"></span>
+    <p id="bp"></p>
+    <div class="acts" id="bacts">
+      <button class="btn gold" id="bnext" type="button"></button>
+      <button class="btn soft" id="brep" type="button"></button>
+    </div>
+    <p id="bwait" hidden></p>
+  </div>
+</div>
+
+<div class="sheet" id="shsheet" hidden>
+  <div class="box" role="dialog" aria-labelledby="shh">
+    <h2 id="shh" data-t="shareGame"></h2>
+    <p data-t="shareSub"></p>
+    <p class="shurl"><bdi>aviay138.github.io/sevivon-zugot</bdi></p>
+    <div class="stack">
+      <a class="btn wa" id="shwa" href="#" target="_blank" rel="noopener" data-t="wa"></a>
+      <button class="btn add" id="shcopy" type="button" data-t="copyLink"></button>
+      <button class="btn soft" id="shclose" type="button" data-t="close"></button>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="rsheet" hidden>
+  <div class="box" role="dialog" aria-labelledby="rh">
+    <h2 id="rh"></h2>
+    <div id="rbody"></div>
+  </div>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="fl-he" viewBox="0 0 22 16"><rect width="22" height="16" fill="#fff"/><rect y="2" width="22" height="2.1" fill="#0038b8"/><rect y="11.9" width="22" height="2.1" fill="#0038b8"/><path d="M11 4.9l2.75 4.75h-5.5zM11 11.1L8.25 6.35h5.5z" fill="none" stroke="#0038b8" stroke-width=".8"/></symbol>
+  <symbol id="fl-en" viewBox="0 0 22 16"><rect width="22" height="16" fill="#fff"/><g fill="#b22234"><rect width="22" height="1.23"/><rect y="2.46" width="22" height="1.23"/><rect y="4.92" width="22" height="1.23"/><rect y="7.38" width="22" height="1.23"/><rect y="9.85" width="22" height="1.23"/><rect y="12.31" width="22" height="1.23"/><rect y="14.77" width="22" height="1.23"/></g><rect width="9.4" height="8.6" fill="#3c3b6e"/><g fill="#fff"><circle cx="1.6" cy="1.5" r=".45"/><circle cx="4.7" cy="1.5" r=".45"/><circle cx="7.8" cy="1.5" r=".45"/><circle cx="3.15" cy="3.3" r=".45"/><circle cx="6.25" cy="3.3" r=".45"/><circle cx="1.6" cy="5.1" r=".45"/><circle cx="4.7" cy="5.1" r=".45"/><circle cx="7.8" cy="5.1" r=".45"/><circle cx="3.15" cy="6.9" r=".45"/><circle cx="6.25" cy="6.9" r=".45"/></g></symbol>
+</defs></svg>
+
+<script src="content.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="logic.js"></script>
+<script src="rooms.js"></script>
 <script>
-(function(){
-"use strict";
-const $=id=>document.getElementById(id);
-const SIDES=[{l:"נ",t:"נס"},{l:"ג",t:"גדול"},{l:"ה",t:"הלף"},{l:"ש",t:"שם"}];
-const startCoins=n=>n<=2?5:4;
-// ---- saved friends (device only)
-function store(){try{return JSON.parse(localStorage.getItem("sev_friends")||"{}")}catch(e){return{}}}
-function saveFriends(names){try{const f=store();names.forEach(n=>{if(n)f[n]=(f[n]||0)+1});localStorage.setItem("sev_friends",JSON.stringify(f))}catch(e){}}
-function friendNames(){return Object.entries(store()).sort((a,b)=>b[1]-a[1]).map(x=>x[0]).slice(0,8)}
-function renderFriends(){
-  const names=friendNames();
-  const box=$("friendsList");box.innerHTML="";
-  $("friendsCard").classList.toggle("hidden",false);
-  $("friendsHint").classList.toggle("hidden",names.length>0);
-  names.forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent=n;b.onclick=()=>{show("setup");addFriend(n)};box.appendChild(b)});
-}
-function addFriend(n){
-  const ins=[...document.querySelectorAll("#nameInputs input")];
-  if(ins.some(i=>i.value.trim()===n))return;
-  let slot=ins.find(i=>!i.value.trim());
-  if(!slot){if(ins.length>=6)return;setCount(ins.length+1);slot=document.querySelectorAll("#nameInputs input")[ins.length]}
-  slot.value=n;
-}
-function renderSetupFriends(){
-  const box=$("friendsSetup");box.innerHTML="";
-  friendNames().forEach(n=>{const b=document.createElement("button");b.className="chip";b.textContent="+ "+n;b.onclick=()=>addFriend(n);box.appendChild(b)});
-}
-// ---- views
-function show(id){$("menorahHome").style.display=id==="home"?"block":"none";["home","setup","online","game"].forEach(s=>$(s).classList.toggle("hidden",s!==id));if(id==="setup")renderSetupFriends();if(id==="home")renderFriends();window.scrollTo(0,0)}
-function setCount(n){
-  const box=$("nameInputs");const old=[...box.querySelectorAll("input")].map(i=>i.value);
-  box.innerHTML="";
-  for(let i=0;i<n;i++){const inp=document.createElement("input");inp.maxLength=14;inp.placeholder="שחקן "+(i+1);inp.value=old[i]||"";inp.setAttribute("aria-label","שם שחקן "+(i+1));inp.style.marginBottom="8px";box.appendChild(inp)}
-}
-// ---- game state
-let G=null,mode="local",net=null,myIdx=0,role="";
-function newGame(names){
-  G={p:names.map(n=>({n,c:startCoins(names.length),out:false})),pot:0,turn:0,last:null,log:[],over:false,winner:null,n:0,stage:1,qCount:0,used:[],usedC:[],q:null,phase:'q'};
-  G.p.forEach(p=>{p.c--;G.pot++});
-  G.log.unshift("כולם הכניסו 1 לקופה");pickQ();
-}
-function alive(){return G.p.map((p,i)=>i).filter(i=>!G.p[i].out)}
-function nextTurn(){const a=alive();let i=G.turn;do{i=(i+1)%G.p.length}while(G.p[i].out);G.turn=i}
-function refill(){
-  // pot empty: everyone alive antes 1
-  alive().forEach(i=>{const p=G.p[i];if(p.c>0){p.c--;G.pot++}});
-  G.log.unshift("הקופה התרוקנה, כולם מכניסים 1");
-  checkOut();
-}
-function checkOut(){
-  G.p.forEach(p=>{if(!p.out&&p.c<=0&&G.pot===0){}});
-}
-function applySpin(side){
-  const p=G.p[G.turn];G.n++;
-  let msg;
-  if(side===0)msg=p.n+": נס, כלום";
-  else if(side===1){p.c+=G.pot;msg=p.n+": גדול! לוקח "+G.pot;G.pot=0}
-  else if(side===2){const t=Math.ceil(G.pot/2);p.c+=t;G.pot-=t;msg=p.n+": הלף! לוקח "+t}
-  else{if(p.c>0){p.c--;G.pot++;msg=p.n+": שם, מוסיף 1"}else msg=p.n+": שם, אבל אין לו מה להוסיף"}
-  G.last=side;G.log.unshift(msg);
-  if(G.pot===0&&alive().length>1)refill();
-  G.p.forEach(x=>{if(!x.out&&x.c<=0){x.out=true;G.log.unshift(x.n+" נגמרו לו המטבעות ויצא")}});
-  if(alive().length<=1){G.over=true;const w=alive()[0];G.winner=w===undefined?null:w;
-    if(G.winner===null){let b=0;G.p.forEach((x,i)=>{if(x.c>=G.p[b].c)b=i});G.winner=b}
-    G.log.unshift("המשחק נגמר")}
-  else{nextTurn();endQuestion()}
-  G.log=G.log.slice(0,40);
-}
-
-const QS=[
-[1,"כמה ימים נמשך חג החנוכה?",["שמונה","שבעה","שלושה","עשרה"],0],
-[1,"באיזה חודש עברי חל חנוכה?",["כסלו","ניסן","אב","תשרי"],0],
-[1,"איך נקרא הכלי שבו מדליקים את נרות החנוכה?",["חנוכייה","מנורת שבת","קערה","כוסית"],0],
-[1,"מה כתוב על הסביבון שבישראל?",["נס גדול היה פה","שמע ישראל","חג שמח","ברוכים הבאים"],0],
-[1,"איך נקרא הנר שמדליקים ממנו את שאר הנרות?",["שמש","מלך","ראשון","נר נשמה"],0],
-[1,"איזה מאכל מסורתי אוכלים בחנוכה?",["סופגניות","מצות","המנטשן","חלה"],0],
-[2,"מי היה מנהיג המרד אחרי מתתיהו?",["יהודה המכבי","דוד המלך","שמשון","בר כוכבא"],0],
-[2,"מי היו החשמונאים?",["משפחה שהנהיגה את המרד נגד היוונים","חיילי הצבא היווני","כוהנים מבבל","סוחרים מפרס"],0],
-[2,"באיזה מקום קרה נס פך השמן?",["בית המקדש בירושלים","בבית הכנסת בבבל","בהר סיני","בחברון"],0],
-[2,"באיזו עיר התחיל המרד של מתתיהו?",["מודיעין","תל אביב","צפת","אילת"],0],
-[2,"כמה זמן היה אמור להספיק פך השמן שנמצא?",["יום אחד","שבוע","שלושה ימים","חודש"],0],
-[2,"איזה מלך יווני גזר גזרות על היהודים?",["אנטיוכוס","פרעה","נבוכדנצר","כורש"],0],
-[3,"כמה נרות מדליקים בסך הכול בכל שמונת הלילות, בלי השמשים?",["36","28","44","8"],0],
-[3,"באיזה תאריך עברי מדליקים את הנר הראשון (ביום שמסתיים בערב)?",["כ\"ה בכסלו","י\"ד באדר","ט\"ו בשבט","א' בתשרי"],0],
-[3,"איזו ברכה מברכים רק בלילה הראשון?",["שהחיינו","המוציא","בורא פרי הגפן בלבד","הגומל"],0],
-[3,"מה פירוש המילה חנוכה?",["חנוכת בית המקדש, הקדשה מחדש","ניצחון","נרות","שמן"],0],
-[3,"איזה ספר שאינו בתנ\"ך מספר על המרד?",["ספר המקבים","ספר שמות","מגילת אסתר","ספר יונה"],0],
-[3,"בערך באיזו שנה נחנך בית המקדש מחדש?",["164 לפני הספירה","70 לספירה","1948","586 לפני הספירה"],0],
-[1,"כמה נרות מדליקים בלילה הראשון, בלי השמש?",["אחד","שניים","שמונה","שלושה"],0],
-[1,"באיזו עונה בשנה חל חנוכה בישראל?",["חורף","קיץ","אביב","סתיו"],0],
-[1,"איך נקרא הכסף שמקבלים מסורתית בחנוכה?",["דמי חנוכה","דמי כיס","מעשר","שכר"],0],
-[1,"איזה מאכל מטוגן עשוי מתפוחי אדמה נאכל בחנוכה?",["לביבות","קוגל","חריימה","מלאווח"],0],
-[1,"איזה שיר חנוכה מתחיל במילים \"מעוז צור ישועתי\"?",["מעוז צור","הנרות הללו","שיר השירים","אדון עולם"],0],
-[1,"איזו אות כתובה על סביבון ישראלי במקום האות ש?",["פ","ק","ט","ל"],0],
-[1,"כמה נרות דולקים בלילה האחרון של חנוכה, בלי השמש?",["שמונה","שבעה","תשעה","עשרה"],0],
-[2,"איזו אימפריה שלטה ביהודה בתקופת המרד?",["הסלאוקית (יוונית)","הרומית","המצרית","הבבלית"],0],
-[2,"מי התחיל את המרד נגד היוונים?",["מתתיהו הכוהן","אהרן הכוהן","שאול המלך","עזרא הסופר"],0],
-[2,"כמה בנים היו למתתיהו?",["חמישה","שלושה","שניים","שבעה"],0],
-[2,"איזה כלי בבית המקדש הודלק בשמן?",["המנורה","השולחן","הארון","הכיור"],0],
-[2,"איזו מצווה אסרו היוונים על היהודים?",["ברית מילה","אכילת סופגניות","הדלקת נרות חנוכה","לימוד שפות"],0],
-[2,"מה הנס שמזכירים בחנוכה, מעבר לניצחון במלחמה?",["נס פך השמן","קריעת ים סוף","מכת בכורות","מן מהשמיים"],0],
-[2,"מה עשו היוונים בבית המקדש?",["טימאו אותו והציבו בו פסלים","הרחיבו אותו","בנו בו ספרייה","סגרו אותו בלי לגעת"],0],
-[3,"באיזו מסכת בתלמוד מופיעה השאלה \"מאי חנוכה?\"",["שבת","ברכות","בבא קמא","סוטה"],0],
-[3,"בלילה השישי, כמה נרות דולקים בחנוכייה אם סופרים גם את השמש?",["שבעה","שישה","שמונה","חמישה"],0],
-[3,"איך נקראת מצוות הדלקת הנרות כדי לפרסם את הנס?",["פרסומי ניסא","שמירת שבת","מתנות לאביונים","ביכורים"],0],
-[3,"לפי בית שמאי, איך מדליקים את הנרות במהלך החג?",["מתחילים בשמונה ופוחתים כל לילה","מדליקים תמיד שמונה","מדליקים נר אחד בלבד","אין להדליק בלילה"],0],
-[3,"באיזו מאה בערך נכתב הפיוט \"מעוז צור\"?",["המאה ה-13","המאה ה-3 לפני הספירה","המאה ה-20","המאה ה-1"],0]
-];
-function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-
-const CQ=[
-[1,"מה השיר שהכי תקוע לך בראש בזמן האחרון?"],
-[1,"אם היית יכול לאכול רק מאכל אחד כל החנוכה, מה הוא היה?"],
-[1,"איזו אפליקציה או משחק אתה לא יכול בלי?"],
-[1,"מה הדבר הכי מצחיק שקרה לך השבוע?"],
-[1,"סדרה או סרט שאתה ממליץ עליהם לכולם?"],
-[1,"מה היית עושה עם יום חופש אחד בלי שום חובות?"],
-[1,"איזה כישרון קטן ומוזר יש לך?"],
-[1,"איזה מקום בעולם הכי בא לך לבקר בו?"],
-[2,"מה גורם לך להרגיש גאה בעצמך לאחרונה?"],
-[2,"מי האדם שהכי משפיע עליך לטובה, ולמה?"],
-[2,"מה הדבר הקטן שמשמח אותך באמת בבוקר רע?"],
-[2,"מה למדת על עצמך השנה?"],
-[2,"איזו מסורת משפחתית או מנהג חנוכה אתה הכי אוהב?"],
-[2,"מה היית רוצה שאנשים ידעו עליך ולא תמיד רואים?"],
-[2,"מתי הרגשת פעם שמישהו באמת הקשיב לך?"],
-[2,"איזה חלום יש לך לעוד חמש שנים?"],
-[3,"מה היית רוצה להגיד לעצמך לפני שנה?"],
-[3,"על מה היית רוצה שיגידו לך תודה, ועוד לא אמרו?"],
-[3,"מה הדבר שהכי קשה לך לבקש עזרה בו?"],
-[3,"מה הם הדברים שעושים לך חברות אמיתית?"],
-[3,"איזה רגע קטן עם מישהו בחיים שלך נשאר איתך?"],
-[3,"מה היית רוצה לשנות בכיתה או בחבורה כדי שיהיה בה יותר טוב?"],
-[3,"את מי היית רוצה להכיר טוב יותר, ומה היית שואל אותו?"],
-[3,"מה הדבר הכי אמיץ שעשית?"]
-];
-let usedC=[];
-function pickC(){
-  const lvl=Math.min(G.stage,3);
-  let pool=CQ.map((q,i)=>i).filter(i=>CQ[i][0]===lvl&&!G.usedC.includes(i));
-  if(!pool.length){G.usedC=G.usedC.filter(i=>CQ[i][0]!==lvl);pool=CQ.map((q,i)=>i).filter(i=>CQ[i][0]===lvl)}
-  const id=pool[Math.floor(Math.random()*pool.length)];G.usedC.push(id);
-  G.q={k:"c",t:CQ[id][1],o:[],a:-1,picked:null};G.phase="q";
-}
-function applyConn(){const p=G.p[G.turn];G.log.unshift(p.n+": ענה על שאלת היכרות");G.phase="spin"}
-function pickQ(){
-  if(G.qCount===1){pickC();return}
-  const lvl=Math.min(G.stage,3);
-  let pool=QS.map((q,i)=>i).filter(i=>QS[i][0]===lvl&&!G.used.includes(i));
-  if(!pool.length){G.used=G.used.filter(i=>QS[i][0]!==lvl);pool=QS.map((q,i)=>i).filter(i=>QS[i][0]===lvl)}
-  const id=pool[Math.floor(Math.random()*pool.length)];G.used.push(id);
-  const q=QS[id],opts=shuffle(q[2].map((t,i)=>({t,ok:i===q[3]})));
-  G.q={k:"t",t:q[1],o:opts.map(x=>x.t),a:opts.findIndex(x=>x.ok),picked:null};G.phase="q";
-}
-function endQuestion(){
-  G.qCount++;
-  if(G.qCount>=3&&!G.over){G.phase="stage";G.log.unshift("סוף שלב "+G.stage)}
-  else if(!G.over)pickQ();
-}
-function applyAnswer(i){
-  if(G.q.k==="c"){applyConn();return}
-  const p=G.p[G.turn];G.q.picked=i;
-  if(i===G.q.a){G.phase="spin";G.log.unshift(p.n+": תשובה נכונה, מסובב")}
-  else{G.log.unshift(p.n+": טעות, התור עובר");nextTurn();endQuestion()}
-}
-function applyStage(c){
-  if(c==="next")G.stage++;
-  G.qCount=0;G.log.unshift(c==="next"?"עוברים לשלב "+G.stage:"חוזרים על שלב "+G.stage);pickQ();
-}
-function drawMenorah(el,lit){
-  if(!el)return;lit=Math.max(0,Math.min(8,lit));
-  const xs=[30,56,82,108,150,192,218,244,270];// 4 left, shamash, 4 right
-  const order=[3,5,2,6,1,7,0,8];// candles lit from center outward
-  const on=new Set([4]);order.slice(0,lit).forEach(i=>on.add(i));
-  let h='<path d="M30 84 Q30 104 150 104 Q270 104 270 84" fill="none" stroke="#d9a52c" stroke-width="6" stroke-linecap="round"/><rect x="146" y="88" width="8" height="22" fill="#d9a52c"/><rect x="118" y="108" width="64" height="7" rx="3" fill="#d9a52c"/>';
-  xs.forEach((x,i)=>{const top=i===4?30:50;h+='<rect x="'+(x-4)+'" y="'+top+'" width="8" height="'+(86-top)+'" rx="2" fill="#f3ead2"/><rect x="'+(x-1.5)+'" y="'+(top-5)+'" width="3" height="6" fill="#444"/>';
-   if(on.has(i))h+='<g class="fl" style="animation-delay:'+(i*0.17)+'s"><ellipse cx="'+x+'" cy="'+(top-14)+'" rx="5" ry="9" fill="#ffb02e"/><ellipse cx="'+x+'" cy="'+(top-11)+'" rx="2.6" ry="5.5" fill="#fff3a8"/></g>'});
-  el.innerHTML=h;
-}
-// ---- render
-function render(){
-  show("game");
-  $("pot").textContent=G.pot;
-  const pl=$("players");pl.innerHTML="";
-  G.p.forEach((p,i)=>{
-    const d=document.createElement("div");d.className="pl"+(i===G.turn&&!G.over?" turn":"");
-    d.style.opacity=p.out?".4":"1";
-    d.innerHTML='<div class="n"></div><div class="c"></div><div class="me"></div>';
-    d.children[0].textContent=p.n;d.children[1].textContent=p.c;
-    d.children[2].textContent=(mode==="online"&&i===myIdx?"זה אתה":"")+(p.out?" יצא":"");
-    pl.appendChild(d);
-  });
-  const lg=$("log");lg.innerHTML="";G.log.slice(0,12).forEach(t=>{const li=document.createElement("li");li.textContent=t;lg.appendChild(li)});
-  if(G.last!==null){$("res").innerHTML='יצא <span class="l">'+SIDES[G.last].l+'</span> '+SIDES[G.last].t}
-  const mine=mode==="local"||G.turn===myIdx;
-  $("stagePill").textContent="שלב "+G.stage+" · שאלה "+Math.min(G.qCount+1,3)+" מתוך 3";
-  const inQ=!G.over&&G.phase==="q",inSpin=!G.over&&G.phase==="spin",inStage=!G.over&&G.phase==="stage";
-  $("qBox").classList.toggle("hidden",!inQ);
-  $("spinBtn").classList.toggle("hidden",!inSpin);
-  $("stageBox").classList.toggle("hidden",!inStage);
-  if(inStage)$("stageMsg").textContent="סיימתם שלב "+G.stage+". מה עושים עכשיו?";
-  if(inQ){const ob=$("qOpts");ob.innerHTML="";
-    if(G.q.k==="c"){
-      $("qText").innerHTML="";const kd=document.createElement("div");kd.className="kind";kd.textContent="שאלת היכרות";$("qText").appendChild(kd);
-      const tx=document.createElement("div");tx.textContent=G.p[G.turn].n+", "+G.q.t;$("qText").appendChild(tx);
-      const h=document.createElement("div");h.style.cssText="font-size:.85rem;font-weight:400;color:var(--mute);margin-top:6px";h.textContent="כולם מוזמנים לענות, רק בכנות ובכבוד. אפשר גם לדלג.";$("qText").appendChild(h);
-      const b=document.createElement("button");b.className="go";b.textContent="עניתי, מסובבים";b.disabled=!mine;b.onclick=chooseConn;ob.appendChild(b);
-      const k=document.createElement("button");k.textContent="דילוג על השאלה";k.disabled=!mine;k.onclick=chooseConn;ob.appendChild(k);
-    }else{
-    $("qText").textContent=G.p[G.turn].n+", "+G.q.t;
-    G.q.o.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.disabled=!mine||G.q.picked!==null;if(G.q.picked!==null){if(i===G.q.a)b.classList.add('good');else if(i===G.q.picked)b.classList.add('badc')}b.onclick=()=>chooseAns(i);ob.appendChild(b)})}}
-  drawMenorah($("menorah"),G.stage);
-  $("spinBtn").disabled=G.over||!mine;
-  const tn=$("turnNote");
-  if(!G.over&&inStage){tn.classList.add("hidden")}
-  else if(!G.over&&mode==="local"){tn.classList.remove("hidden");tn.textContent="תור של "+G.p[G.turn].n+": מעבירים לו את המכשיר"}
-  else if(!G.over&&!mine){tn.classList.remove("hidden");tn.textContent="ממתינים ל"+G.p[G.turn].n}
-  else tn.classList.add("hidden");
-  $("endCard").classList.toggle("hidden",!G.over);
-  if(G.over){$("winner").textContent="🏆 "+G.p[G.winner].n+" ניצח!";$("again").classList.toggle("hidden",mode==="online"&&role!=="host");}
-}
-function buildDd(){
-  const dd=$("dd");let h='<div class="h"></div>';
-  ["נ","ג","ה","ש"].forEach((l,i)=>{h+='<div class="f" style="transform:rotateY('+(i*90)+'deg) translateZ(40px)">'+l+'</div>';
-    h+='<div class="c" style="transform:rotateY('+(i*90)+'deg) translateZ(40px) rotateX(-24deg)"></div>'});
-  dd.innerHTML=h;
-}
-let curRot=0;
-function setRot(r){curRot=r;$("dd").style.transform="rotateY("+r+"deg)"}
-function animateSpin(side,cb){
-  const st=$("stage");st.classList.remove("idle");
-  $("res").textContent="מסתובב...";
-  const base=-side*90;const target=base+360*(Math.floor((curRot-base)/360)-3);
-  if(reduce()){setRot(target);cb();st.classList.add("idle");return}
-  const a=$("dd").animate([{transform:"rotateY("+curRot+"deg)"},{transform:"rotateY("+target+"deg)"}],{duration:1500,easing:"cubic-bezier(.12,.6,.15,1)",fill:"forwards"});
-  a.onfinish=()=>{a.cancel();setRot(target);st.classList.add("idle");cb()};
-}
-function reduce(){return matchMedia("(prefers-reduced-motion:reduce)").matches}
-let busy=false,finishedSaved=false;
-function doSpin(side){
-  busy=true;
-  animateSpin(side,()=>{applySpin(side);render();busy=false;afterChange()});
-}
-function afterChange(){
-  if(mode==="online"&&role==="host"&&net&&net.open)net.send({t:"state",G});
-  if(G.over&&!finishedSaved){finishedSaved=true;saveFriends(mode==="online"?G.p.filter((p,i)=>i!==myIdx).map(p=>p.n):G.p.map(p=>p.n))}
-}
-function chooseAns(i){
-  if(busy||!G||G.over||G.phase!=="q"||G.q.k==="c")return;
-  if(mode==="online"&&role==="guest"){if(G.turn===myIdx&&net&&net.open)net.send({t:"ans",i});return}
-  if(mode==="online"&&G.turn!==myIdx)return;
-  busy=true;
-  const btns=[...document.querySelectorAll("#qOpts button")];btns.forEach(b=>b.disabled=true);
-  if(btns[G.q.a])btns[G.q.a].classList.add("good");if(i!==G.q.a&&btns[i])btns[i].classList.add("badc");
-  setTimeout(()=>{busy=false;applyAnswer(i);render();afterChange()},900);
-}
-function chooseConn(){
-  if(busy||!G||G.over||G.phase!=="q"||!G.q||G.q.k!=="c")return;
-  if(mode==="online"&&role==="guest"){if(G.turn===myIdx&&net&&net.open)net.send({t:"conn"});return}
-  if(mode==="online"&&G.turn!==myIdx)return;
-  applyConn();render();afterChange();
-}
-function chooseStage(c){
-  if(!G||G.phase!=="stage")return;
-  if(mode==="online"&&role==="guest"){if(net&&net.open)net.send({t:"stage",c});return}
-  applyStage(c);render();afterChange();
-}
-$("nextStage").onclick=()=>chooseStage("next");$("repStage").onclick=()=>chooseStage("repeat");
-$("spinBtn").onclick=()=>{
-  if(busy||G.over||G.phase!=="spin")return;
-  if(mode==="local"||role==="host"){if(G.turn!==myIdx&&mode==="online")return;doSpin(Math.floor(Math.random()*4))}
-  else if(net&&net.open){net.send({t:"spin"});$("spinBtn").disabled=true}
-};
-// ---- local
-$("goLocal").onclick=()=>{mode="local";setCount(2);show("setup")};
-$("addP").onclick=()=>{const n=document.querySelectorAll("#nameInputs input").length;if(n<6)setCount(n+1)};
-$("remP").onclick=()=>{const n=document.querySelectorAll("#nameInputs input").length;if(n>2)setCount(n-1)};
-$("b1").onclick=()=>show("home");
-$("startLocal").onclick=()=>{
-  const ins=[...document.querySelectorAll("#nameInputs input")];
-  const names=ins.map((i,k)=>i.value.trim()||("שחקן "+(k+1)));
-  mode="local";myIdx=0;finishedSaved=false;newGame(names);G.last=null;render();$("res").textContent="מוכנים לסיבוב";
-};
-$("again").onclick=()=>{
-  finishedSaved=false;const names=G.p.map(p=>p.n);newGame(names);
-  if(mode==="online"){render();net.send({t:"state",G})}else{render()}
-  $("res").textContent="מוכנים לסיבוב";
-};
-$("toHome").onclick=leave;$("leave").onclick=leave;
-function leave(){if(net){try{net.close()}catch(e){}net=null}G=null;mode="local";show("home")}
-// ---- online (WebRTC, manual code exchange, no server)
-const ICE={iceServers:[{urls:"stun:stun.l.google.com:19302"}]};
-function enc(o){return btoa(unescape(encodeURIComponent(JSON.stringify(o))))}
-function dec(s){return JSON.parse(decodeURIComponent(escape(atob(s.trim().replace(/\s+/g,"")))))}
-function setStatus(t,cls){const s=$("netStatus");s.classList.remove("hidden");s.className="status "+(cls||"");s.textContent=t}
-function waitIce(pc){return new Promise(res=>{if(pc.iceGatheringState==="complete")return res();const f=()=>{if(pc.iceGatheringState==="complete"){pc.removeEventListener("icegatheringstatechange",f);res()}};pc.addEventListener("icegatheringstatechange",f);setTimeout(res,6000)})}
-function wrap(pc,ch){
-  net={open:false,pc,ch,send(m){if(ch.readyState==="open")ch.send(JSON.stringify(m))},close(){try{ch.close();pc.close()}catch(e){}}};
-  ch.onopen=()=>{net.open=true;setStatus("מחובר!","ok");ch.send(JSON.stringify({t:"hello",n:myName()}))};
-  ch.onclose=()=>{net.open=false;if(G&&!G.over){setStatus("החיבור נותק","bad");$("turnNote").classList.remove("hidden");$("turnNote").textContent="החיבור נותק. אפשר לחזור לתפריט ולהתחבר מחדש."}};
-  ch.onmessage=e=>onMsg(JSON.parse(e.data));
-}
-function myName(){return $("myName").value.trim()||"שחקן"}
-let peerName="";
-function onMsg(m){
-  if(m.t==="hello"){peerName=m.n;if(role==="host"){mode="online";myIdx=0;finishedSaved=false;newGame([myName(),peerName]);render();net.send({t:"state",G})}}
-  else if(m.t==="state"&&role==="guest"){mode="online";myIdx=1;const prev=G&&G.n;G=m.G;
-    if(prev!==undefined&&G.last!==null&&G.n!==prev){animateSpin(G.last,()=>{render();afterChange()})}else render();afterChange()}
-  else if(m.t==="ans"&&role==="host"&&G&&!G.over&&G.phase==="q"&&G.q.k==="t"&&G.turn===1&&!busy){busy=true;G.q.picked=m.i;net.send({t:"state",G});setTimeout(()=>{busy=false;applyAnswer(m.i);render();afterChange()},900)}
-  else if(m.t==="conn"&&role==="host"&&G&&!G.over&&G.phase==="q"&&G.q.k==="c"&&G.turn===1){applyConn();render();afterChange()}
-  else if(m.t==="stage"&&role==="host"&&G&&G.phase==="stage"){applyStage(m.c);render();afterChange()}
-  else if(m.t==="spin"&&role==="host"&&G&&!G.over&&G.phase==="spin"&&G.turn===1&&!busy){doSpin(Math.floor(Math.random()*4))}
-}
-$("goOnline").onclick=()=>{mode="online";show("online")};
-$("b2").onclick=()=>{if(net){net.close();net=null}show("home")};
-$("hostBtn").onclick=async()=>{
-  role="host";$("joinBox").classList.add("hidden");$("hostBox").classList.remove("hidden");
-  $("offerOut").value="יוצר קוד...";
-  const pc=new RTCPeerConnection(ICE);const ch=pc.createDataChannel("sev");wrap(pc,ch);
-  pc.onconnectionstatechange=()=>{if(pc.connectionState==="failed")setStatus("החיבור נכשל. נסו שוב, ואם זה לא עובד בדקו ששניכם באינטרנט.","bad")};
-  await pc.setLocalDescription(await pc.createOffer());await waitIce(pc);
-  $("offerOut").value=enc(pc.localDescription);
-};
-$("connectBtn").onclick=async()=>{
-  try{await net.pc.setRemoteDescription(dec($("answerIn").value));setStatus("מתחבר...")}
-  catch(e){setStatus("קוד התשובה לא תקין, בדקו שהועתק במלואו","bad")}
-};
-$("joinBtn").onclick=()=>{role="guest";$("hostBox").classList.add("hidden");$("joinBox").classList.remove("hidden")};
-$("makeAnswer").onclick=async()=>{
-  let off;try{off=dec($("offerIn").value)}catch(e){setStatus("קוד ההזמנה לא תקין, בדקו שהועתק במלואו","bad");return}
-  const pc=new RTCPeerConnection(ICE);
-  pc.ondatachannel=e=>wrap(pc,e.channel);
-  pc.onconnectionstatechange=()=>{if(pc.connectionState==="failed")setStatus("החיבור נכשל. נסו שוב.","bad")};
-  await pc.setRemoteDescription(off);await pc.setLocalDescription(await pc.createAnswer());await waitIce(pc);
-  $("answerOut").value=enc(pc.localDescription);$("ansWrap").classList.remove("hidden");setStatus("שלחו את קוד התשובה למזמין ומחכים שהוא יתחבר");
-};
-function copy(id){const t=$(id);t.select();try{document.execCommand("copy")}catch(e){}if(navigator.clipboard)navigator.clipboard.writeText(t.value).catch(()=>{})}
-$("copyOffer").onclick=()=>copy("offerOut");$("copyAns").onclick=()=>copy("answerOut");
-try{$("myName").value=localStorage.getItem("sev_me")||""}catch(e){}
-$("myName").oninput=()=>{try{localStorage.setItem("sev_me",$("myName").value)}catch(e){}};
-buildDd();setRot(0);$("stage").classList.add("idle");setCount(2);renderFriends();drawMenorah($("menorahHome"),8);
-
+/* ---------- language: Israeli (Hebrew) or International (English). Everything visible comes from content.js ---------- */
+(()=>{
+  const C=window.SEV_CONTENT,$=id=>document.getElementById(id);
+  let lang='he';
+  const subs=[];
+  const t=(k,v)=>{let s=(C[lang].ui[k]??C.he.ui[k]??k);if(v)for(const n in v)s=s.split('{'+n+'}').join(v[n]);return s};
+  function apply(){
+    const c=C[lang],root=document.documentElement;
+    root.lang=lang;root.dir=c.dir;document.title=c.ui.docTitle;
+    document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=t(e.dataset.t)});
+    document.querySelectorAll('[data-tp]').forEach(e=>{e.placeholder=t(e.dataset.tp)});
+    document.querySelectorAll('[data-ta]').forEach(e=>{e.setAttribute('aria-label',t(e.dataset.ta))});
+    document.querySelectorAll('[data-tt]').forEach(e=>{e.title=t(e.dataset.tt)});
+    document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+    // the spin hint names the button, in gold
+    [['shint1','hintPress'],['shint2','hintWait']].forEach(([id,k])=>{const [a,b]=t(k).split('{btn}');const e=$(id);e.textContent='';const g=document.createElement('b');g.textContent=t('spin');e.append(a,g,b||'')});
+    const rl=$('rules');rl.textContent='';(c.ui.rules||[]).forEach(x=>{const li=document.createElement('li');li.textContent=x;rl.append(li)});
+    const st=$('stages');st.textContent='';c.stages.forEach(s=>{const li=document.createElement('li');const b=document.createElement('b');b.textContent=s.name;const sp=document.createElement('span');sp.textContent=s.blurb;li.append(b,sp);st.append(li)});
+    subs.forEach(f=>{try{f(lang)}catch(_){}});
+  }
+  function setLang(l){}
+  document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+  window.I18N={t,get lang(){return lang},set:setLang,on:f=>subs.push(f),apply,C};
+  apply();
+})();
+/* keep the status line just above the buttons, however many rows they wrap into */
+(()=>{const f=document.querySelector('footer'),set=()=>document.documentElement.style.setProperty('--fh',(f.offsetHeight+12)+'px');new ResizeObserver(set).observe(f);set()})();
+/* ---------- share ---------- */
+(()=>{
+  const URL_='https://aviay138.github.io/sevivon-zugot/',{t}=I18N,$=id=>document.getElementById(id),sh=$('shsheet');
+  const say=m=>{const el=$('toast');el.textContent=m;el.classList.remove('off');clearTimeout(say.t);say.t=setTimeout(()=>el.classList.add('off'),2600)};
+  const wa=()=>{$('shwa').href='https://wa.me/?text='+encodeURIComponent(t('shareText')+'\n'+URL_)};wa();I18N.on(wa);
+  const open=()=>{sh.hidden=false;$('shwa').focus()};
+  async function share(){
+    if(navigator.share){
+      try{await navigator.share({title:t('shareTitle'),text:t('shareText'),url:URL_});return}
+      catch(e){if(e&&e.name==='AbortError')return}
+    }
+    open();
+  }
+  async function copy(){
+    const s=t('shareText')+'\n'+URL_;let ok=false;
+    try{await navigator.clipboard.writeText(s);ok=true}catch(_){
+      const ta=document.createElement('textarea');ta.value=s;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;opacity:0';
+      document.body.append(ta);ta.select();try{ok=document.execCommand('copy')}catch(_){}ta.remove()}
+    sh.hidden=true;say(ok?t('copied'):t('copyFail'));
+  }
+  $('share').addEventListener('click',share);
+  $('share2').addEventListener('click',share);
+  $('shcopy').addEventListener('click',copy);
+  $('shclose').addEventListener('click',()=>{sh.hidden=true});
+  $('shwa').addEventListener('click',()=>{sh.hidden=true});
+  sh.addEventListener('click',e=>{if(e.target===sh)sh.hidden=true});
+  addEventListener('keydown',e=>{if(e.key==='Escape')sh.hidden=true});
 })();
 </script>
+<script>
+(async()=>{
+const {t,C}=I18N,$=id=>document.getElementById(id);
+const L=()=>C[I18N.lang];
+const glyph=k=>L().letters[k];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const joinNames=a=>a.length<2?(a[0]||''):a.slice(0,-1).join(', ')+t('and')+a[a.length-1];
+const fill=(s,a,b)=>s.split('{a}').join(a).split('{b}').join(b);
+
+/* ---------- sound: short Web Audio effects only ---------- */
+let AC=null;
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(_){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
+function tone(m,tt,d,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.value=hz(m);g.gain.setValueAtTime(0,tt);g.gain.linearRampToValueAtTime(vol,tt+.015);g.gain.exponentialRampToValueAtTime(.001,tt+d);o.connect(g);g.connect(AC.destination);o.start(tt);o.stop(tt+d+.05)}
+function bell(m,tt,v){tone(m,tt,1.1,'sine',v);tone(m+12,tt,.5,'sine',v*.4);tone(m+19,tt,.25,'sine',v*.15)}
+function sfx(match){if(!AC)return;const tt=AC.currentTime;if(match)[72,76,79,84,88].forEach((m,i)=>bell(m,tt+.5+i*.09,.09));else bell(79,tt,.07)}
+
+/* ---------- light burst when a pair is made ---------- */
+let burstT;function burst(){document.body.classList.add('burst');clearTimeout(burstT);burstT=setTimeout(()=>document.body.classList.remove('burst'),1600)}
+
+/* ---------- the card (shared by the single-device game and remote play) ---------- */
+function showCard(c){ // {k, st, q (template), a, b, canAct, wait}
+  const s=L().stages[c.st];
+  $('cl').textContent=glyph(c.k);
+  $('cc').textContent=t('stageN',{n:c.st+1})+' · '+s.name;
+  $('who').textContent=joinNames([c.a,c.b]);
+  $('lead').textContent=fill(s.lead,c.a,c.b);
+  $('q').textContent=fill(c.q,c.a,c.b);
+  document.querySelector('#card .acts').hidden=c.canAct===false;
+  $('cwait').hidden=c.canAct!==false;$('cwait').textContent=c.wait||'';
+  $('card').hidden=false;
+}
+
+/* ---------- between rounds: next stage or repeat ---------- */
+function showBetween(c){ // {st, canAct, wait}
+  const S=L().stages,last=c.st>=S.length-1;
+  $('bt').textContent=t('betweenT');
+  $('bc').textContent=t('stageN',{n:c.st+1})+' · '+S[c.st].name;
+  $('bp').textContent=last?t('betweenLast'):'';$('bp').hidden=!last;
+  $('bnext').hidden=last;if(!last)$('bnext').textContent=t('betweenNext',{name:S[c.st+1].name});
+  $('brep').textContent=t('betweenRepeat');
+  $('bacts').hidden=c.canAct===false;$('bwait').hidden=c.canAct!==false;$('bwait').textContent=c.wait||'';
+  $('between').hidden=false;
+}
+function hideBetween(){$('between').hidden=true}
+function pick(v){
+  if(window.__remote)return window.__remote.send('choose',{v});
+  if(v==='next'&&stg<3)stg++;hideBetween();renderBar();
+}
+$('bnext').addEventListener('click',()=>pick('next'));
+$('brep').addEventListener('click',()=>pick('repeat'));
+
+/* ---------- toasts and the title ---------- */
+let toastT;
+function toast(letter,msg){const el=$('toast');el.textContent='';if(letter){const b=document.createElement('b');b.textContent=letter;el.append(b)}const s=document.createElement('span');s.textContent=msg;el.append(s);el.classList.remove('off');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.add('off'),2800)}
+function setTitle(key,name){const el=$('turn');el.textContent='';if(name===undefined){el.textContent=t(key);return}const [a,b]=t(key,{}).split('{name}');const em=document.createElement('em');em.textContent=name;el.append(a,em,b||'')}
+
+/* ---------- single-device game ---------- */
+let players=[],turn=0,started=false,round=1,stg=0,pairs=new Set(),card=null,seq=0;
+const decks={};
+function drawIdx(st){const k=I18N.lang+st;if(!decks[k]||!decks[k].length)decks[k]=shuffle(L().stages[st].q.map((_,i)=>i));return decks[k].pop()}
+const stage=()=>stg;
+const pairKey=(x,y)=>x.id<y.id?x.id+'|'+y.id:y.id+'|'+x.id;
+try{players=JSON.parse(localStorage.getItem('dreidel-players')||'[]').map(n=>({id:++seq,name:String(n),letter:null}))}catch(_){players=[]}
+let known=[];try{known=JSON.parse(localStorage.getItem('sevivon-known')||'[]').filter(x=>typeof x==='string').slice(0,30)}catch(_){}
+const rememberName=n=>{known=[n,...known.filter(x=>x!==n)].slice(0,30);try{localStorage.setItem('sevivon-known',JSON.stringify(known))}catch(_){}};
+function renderKnown(){
+  const box=$('known'),left=known.filter(n=>!players.some(p=>p.name===n));box.textContent='';
+  $('knownBox').hidden=!left.length;
+  left.forEach(n=>{const b=document.createElement('button');b.type='button';b.className='kn';b.textContent='+ '+n;b.onclick=()=>{players.push({id:++seq,name:n,letter:null});rememberName(n);save();renderList()};box.append(b)});
+}
+const save=()=>{try{localStorage.setItem('dreidel-players',JSON.stringify(players.map(p=>p.name)))}catch(_){}};
+function renderList(){
+  const ul=$('plist');ul.textContent='';
+  if(!players.length){const li=document.createElement('li');li.className='empty';li.textContent=t('needTwo');ul.append(li)}
+  players.forEach((p,i)=>{const li=document.createElement('li');const s=document.createElement('span');s.textContent=p.name;
+    const b=document.createElement('button');b.type='button';b.textContent='×';b.setAttribute('aria-label',t('remove',{name:p.name}));
+    b.onclick=()=>{players.splice(i,1);if(turn>=players.length)turn=0;save();renderList()};li.append(s,b);ul.append(li)});
+  $('go').disabled=players.length<2;
+  renderKnown();
+}
+function renderBar(){
+  if(window.__remote)return;
+  const box=$('players');box.textContent='';
+  players.forEach((p,i)=>{const d=document.createElement('div');d.className='pl'+(i===turn&&started?' now':'');
+    const s=document.createElement('span');s.textContent=p.name;const l=document.createElement('i');
+    if(p.letter===null){l.textContent='·';l.className='none'}else l.textContent=glyph(p.letter);d.append(s,l);box.append(d)});
+  if(started&&players[turn])setTitle('turnOf',players[turn].name);else setTitle('title');
+}
+$('addf').addEventListener('submit',e=>{e.preventDefault();const v=$('name').value.replace(/\s+/g,' ').trim();if(!v)return;players.push({id:++seq,name:v,letter:null});rememberName(v);$('name').value='';save();renderList();$('name').focus()});
+$('go').addEventListener('click',()=>{
+  if(!started){round=1;stg=0;pairs=new Set();turn=0;started=true}   // a new game; reopening "Players" mid-game continues it
+  if(turn>=players.length)turn=0;
+  $('setup').hidden=true;renderBar()});
+$('edit').addEventListener('click',()=>{if(window.__remote)return window.__remote.openPlayers();$('setup').hidden=false;renderList()});
+
+function onResult(k){
+  sfx(false);
+  if(!started||!players.length){toast(glyph(k),L().letterNames[k]);return}
+  const me=players[turn];me.letter=k;   // replaces this player's previous letter, whatever round it came from
+  // a pair: the spinner and ONE other player holding the same letter, never a pair that already had a card
+  const same=players.filter(p=>p!==me&&p.letter===k);
+  const fresh=same.filter(p=>!pairs.has(pairKey(me,p)));
+  renderBar();
+  if(fresh.length){
+    const partner=fresh[Math.random()*fresh.length|0];pairs.add(pairKey(me,partner));
+    sfx(true);burst();
+    const st=stage();card={k,st,qi:drawIdx(st),a:me.name,b:partner.name};
+    setTimeout(()=>{if(card)showCard({...card,q:L().stages[card.st].q[card.qi]})},650);
+  }else{
+    toast(glyph(k),t('letterOf',{name:me.name})+' · '+(same.length===1?t('already',{names:joinNames([me.name,same[0].name])}):same.length?t('alreadyAll',{name:me.name}):t('noPair')));
+    next();
+  }
+}
+function next(){
+  turn++;
+  if(turn>=players.length){turn=0;round++;setTimeout(()=>showBetween({st:stg,canAct:true}),1400)}
+  renderBar();
+}
+$('done').addEventListener('click',()=>{if(window.__remote)return window.__remote.send('done');$('card').hidden=true;card=null;next()});
+$('swap').addEventListener('click',()=>{if(window.__remote)return window.__remote.send('swap');if(card){const before=card.qi;for(let i=0;i<4&&card.qi===before;i++)card.qi=drawIdx(card.st);showCard({...card,q:L().stages[card.st].q[card.qi]})}});
+I18N.on(()=>{renderList();renderBar();if(card&&!$('card').hidden&&!window.__remote)showCard({...card,q:L().stages[card.st].q[card.qi%L().stages[card.st].q.length]})});
+
+window.__sev={showBetween,hideBetween,toast,t,sfx,ac,joinNames,glyph,showCard,setTitle,burst,fill,get lang(){return I18N.lang},setLang:I18N.set};
+renderList();renderBar();
+
+/* ---------- 3D ---------- */
+try{await Promise.all([document.fonts.load('800 170px Rubik','נגהפש')])}catch(_){}
+const cv=$('c');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0,0);
+const S=new THREE.Scene();S.fog=new THREE.Fog('#0a1028',18,42);
+const cam=new THREE.PerspectiveCamera(40,1,.1,200);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const E=c=>new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1});
+function add(g,geo,mat,x=0,y=0,z=0){const m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);g.add(m);return m}
+S.add(new THREE.HemisphereLight('#9fb4ff','#1a1030',.6));
+const key=new THREE.DirectionalLight('#fff1d6',1.05);key.position.set(5,9,7);S.add(key);
+const warm=new THREE.PointLight('#ffb347',1.5,16);warm.position.set(0,3.2,-4);S.add(warm);
+const under=new THREE.PointLight('#ffc46b',1.2,7);under.position.set(0,.4,1.6);S.add(under);
+// a dark stage with a thin ring of light
+add(S,new THREE.CylinderGeometry(7.5,7.5,.3,96),new THREE.MeshStandardMaterial({color:'#111834',roughness:.42,metalness:.55}),0,-.15,0);
+const ring=add(S,new THREE.TorusGeometry(7.5,.03,8,160),new THREE.MeshBasicMaterial({color:'#f2b257',fog:true}),0,0,0);ring.rotation.x=Math.PI/2;
+function faceTex(ch){
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');
+  const gr=x.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#1f3f9a');gr.addColorStop(1,'#0e2160');
+  x.fillStyle=gr;x.fillRect(0,0,256,256);x.strokeStyle='rgba(255,207,110,.9)';x.lineWidth=5;x.strokeRect(16,16,224,224);
+  const lg=x.createLinearGradient(0,50,0,210);lg.addColorStop(0,'#fff0c2');lg.addColorStop(.55,'#ffcf6e');lg.addColorStop(1,'#e9952e');
+  x.fillStyle=lg;x.font='800 168px Rubik, sans-serif';x.textAlign='center';x.textBaseline='middle';
+  x.shadowColor='rgba(255,190,80,.55)';x.shadowBlur=18;x.fillText(ch,128,140);
+  const tx=new THREE.CanvasTexture(c);tx.anisotropy=4;return tx;
+}
+const F=[0,1,2,3].map(()=>new THREE.MeshStandardMaterial({roughness:.35,metalness:.15}));
+function paintFaces(){F.forEach((m,i)=>{if(m.map)m.map.dispose();m.map=faceTex(glyph(i));m.needsUpdate=true})}
+paintFaces();I18N.on(paintFaces);
+const gold=new THREE.MeshStandardMaterial({color:'#f0bd4a',roughness:.34,metalness:.38,emissive:'#4a2c00',emissiveIntensity:.35});
+const wob=new THREE.Group();S.add(wob);const spinG=new THREE.Group();wob.add(spinG);
+const body=new THREE.Group();body.position.y=2.4;spinG.add(body);
+add(body,new THREE.BoxGeometry(2,2,2),[F[1],F[3],gold,gold,F[0],F[2]]);
+const tip=add(body,new THREE.ConeGeometry(Math.SQRT2,1.4,4),gold,0,-1.7,0);tip.rotation.set(Math.PI,Math.PI/4,0);
+add(body,new THREE.CylinderGeometry(.24,.24,.18,16),gold,0,1.09,0);
+add(body,new THREE.CylinderGeometry(.16,.2,1.2,16),gold,0,1.7,0);
+add(body,new THREE.SphereGeometry(.2,16,10),gold,0,2.32,0);
+const hk=new THREE.Group();hk.position.set(0,0,-6.2);S.add(hk);
+const brass=new THREE.MeshStandardMaterial({color:'#d9a646',roughness:.36,metalness:.4,emissive:'#3a2200',emissiveIntensity:.3});
+add(hk,new THREE.CylinderGeometry(1,1.3,.3,24),brass,0,.15,0);add(hk,new THREE.CylinderGeometry(.14,.18,3,12),brass,0,1.8,0);add(hk,new THREE.BoxGeometry(7.6,.16,.26),brass,0,3.1,0);
+const flames=[],cream=new THREE.MeshStandardMaterial({color:'#f6efe0',roughness:.6});
+for(let i=0;i<9;i++){const x=(i-4)*.9,y=i===4?3.85:3.4;if(i===4)add(hk,new THREE.CylinderGeometry(.08,.08,.6,8),brass,x,3.4,0);
+  add(hk,new THREE.CylinderGeometry(.1,.1,.55,10),cream,x,y+.18,0);
+  flames.push(add(hk,new THREE.ConeGeometry(.09,.32,8),E('#ffb02e'),x,y+.62,0))}
+const N=320,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=rnd(-16,16);pos[i*3+1]=rnd(0,14);pos[i*3+2]=rnd(-18,6)}
+const sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+const stars=new THREE.Points(sg,new THREE.PointsMaterial({color:'#ffe2a8',size:.08,transparent:true,opacity:.75}));S.add(stars);
+
+/* ---------- spin controls ---------- */
+const TAU=Math.PI*2,QT=Math.PI/2;
+let th=rnd(0,TAU),w=0,pitch=.32,dist=12,drag=false,spun=false,lastT=0,lx=0,ly=0,amp=0,ph=0,settled=true;
+const pts=new Map();let pinch0=0,dist0=0;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const busy=()=>!$('card').hidden||!$('between').hidden||!$('setup').hidden||!$('shsheet').hidden;
+function kick(v){if(busy())return;w=v;spun=true;settled=false;$('toast').classList.add('off')}
+const pd=()=>{const [a,b]=[...pts.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+cv.addEventListener('pointerdown',e=>{ac();cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  w=0;drag=true;settled=false;lx=e.clientX;ly=e.clientY;lastT=performance.now();if(pts.size===2){pinch0=pd();dist0=dist}});
+cv.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(pts.size>=2){dist=clamp(dist0*pinch0/Math.max(pd(),1),7,22);return}
+  const k=6/Math.max(cv.clientWidth,320),dx=(e.clientX-lx)*k,dy=(e.clientY-ly)*k;
+  th+=dx;w=w*.4+dx*.6;pitch=clamp(pitch+dy*.6,.02,1.2);if(Math.abs(w)>.12)spun=true;
+  lx=e.clientX;ly=e.clientY;lastT=performance.now()});
+const up=e=>{if(!pts.delete(e.pointerId))return;
+  if(pts.size===1){const p=[...pts.values()][0];lx=p.x;ly=p.y;w=0;return}
+  if(pts.size===0){drag=false;if(performance.now()-lastT>90)w=0;w=clamp(w,-.9,.9)}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();dist=clamp(dist*(1+e.deltaY*.001),7,22)},{passive:false});
+$('spin').addEventListener('click',()=>{ac();if(window.__remote)return window.__remote.spinClick();kick((Math.random()<.5?-1:1)*rnd(.45,.7))});
+/* remote play: the server picks the letter, every screen spins the dreidel to land on it */
+let forcedK=null,onLand=null;
+const landAt=k=>{const b=-k*QT;return b+TAU*Math.round((th-b)/TAU)};
+window.__sev.spinTo=(k,cb)=>{forcedK=k;onLand=cb;w=(Math.random()<.5?-1:1)*rnd(.45,.7);spun=true;settled=false;$('toast').classList.add('off')};
+/* keep the scene between the header (title + player pills) and the footer:
+   push it down when the menorah would sit under the pills, zoom out only if it still does not fit */
+const TOPW=new THREE.Vector3(0,4.75,-6.2),BOTW=new THREE.Vector3(0,-.05,0),pv=new THREE.Vector3();
+const scrY=(v,H)=>(1-pv.copy(v).project(cam).y)/2*H;
+function size(){const W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;R.setSize(W,H,false);cam.aspect=W/H;
+  cam.position.set(0,2.2+Math.sin(.32)*12,Math.cos(.32)*12);cam.lookAt(0,2.2,0);
+  const hb=document.querySelector('header').getBoundingClientRect().bottom+14,ft=document.querySelector('footer').getBoundingClientRect().top-10;
+  let fov=W<H?52:40,dy=0;
+  for(let i=0;i<14;i++){cam.fov=fov;cam.clearViewOffset();cam.updateProjectionMatrix();
+    const t=scrY(TOPW,H),b=scrY(BOTW,H);dy=Math.max(0,hb-t);
+    if(b+dy<=ft||W<H)break;fov+=2}
+  dy=Math.min(dy,Math.max(0,ft-scrY(BOTW,H)));
+  if(dy>0)cam.setViewOffset(W,H,0,-dy,W,H);cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(cv);ro.observe(document.querySelector('header'));ro.observe(document.querySelector('footer'));
+
+const clock=new THREE.Clock();
+function frame(){
+  const dt=Math.min(clock.getDelta(),.25),tt=clock.elapsedTime,fr=dt*60;
+  if(!drag){th+=w*fr;w*=Math.pow(Math.abs(w)>.08?.992:.975,fr);
+    if(Math.abs(w)<.012&&!settled){w=0;const target=forcedK===null?Math.round(th/QT)*QT:landAt(forcedK);th+=(target-th)*(1-Math.pow(.85,fr));
+      if(Math.abs(target-th)<.002){th=target;settled=true;
+        if(spun){spun=false;const k=Math.round((((-th)%TAU+TAU)%TAU)/QT)%4;if(forcedK!==null){const cb=onLand;forcedK=null;onLand=null;cb&&cb(k)}else if(!window.__remote)onResult(k)}}}}
+  const s=Math.abs(w),want=s>.012?.13*(1-clamp(s/.3,0,1))+.015:0;
+  amp+=(want-amp)*.08;ph+=dt*(4+s*20);
+  wob.rotation.x=amp*Math.sin(ph);wob.rotation.z=amp*Math.cos(ph);spinG.rotation.y=th;
+  cam.position.set(0,2.2+Math.sin(pitch)*dist,Math.cos(pitch)*dist);cam.lookAt(0,2.2,0);
+  flames.forEach((f,i)=>f.scale.set(1,1+Math.sin(tt*12+i*1.7)*.12+Math.sin(tt*23+i)*.06,1));
+  warm.intensity=1.4+Math.sin(tt*9)*.08;under.intensity=1.1+Math.min(s*4,1.2);
+  stars.rotation.y=tt*.006;
+  R.render(S,cam);requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+window.__ready=true;
+dispatchEvent(new Event('sev-ready'));
+})();
+</script>
+<script src="remote.js"></script>
 </body>
 </html>
