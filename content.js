@@ -58,3 +58,6 @@ Object.assign(window.SEV_CONTENT.en.ui, { gT: 'What the buttons do', gSpinT: 'Sp
     p.q = qs.concat(p.q.filter(q => q.includes('{b}')));
   });
 })();
+
+Object.assign(window.SEV_CONTENT.he.ui, { gMusicT: 'מוזיקה', gMusicD: 'להפעיל או לכבות מנגינה שקטה של חנוכה ברקע.', musicOn: 'מוזיקה פועלת', musicOff: 'הפעלת מוזיקה' });
+Object.assign(window.SEV_CONTENT.en.ui, { gMusicT: 'Music', gMusicD: 'Turn a quiet Hanukkah tune on or off in the background.', musicOn: 'Music is on', musicOff: 'Turn music on' });
