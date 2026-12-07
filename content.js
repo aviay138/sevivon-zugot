@@ -76,3 +76,6 @@ window.SEV_CONTENT.en.ui.endText = 'All eight candles are lit. Thank you for pla
   C.he.ui.rules = ['מסובבים לפי התור.', 'הסביבון נוחת על האות של שחקן אחר, ושניכם עונים על שאלה.', 'אין נכון ולא נכון, רק מכירים וצוחקים.', 'כל שאלה מדליקה נר. כשכל שמונת הנרות דולקים, המשחק נגמר.'];
   C.en.ui.rules = ['Take turns spinning.', 'The dreidel lands on another player’s letter and you both answer a question.', 'No right or wrong, just getting to know each other and laughing.', 'Each question lights a candle. When all eight are lit, the game ends.'];
 })();
+
+window.SEV_CONTENT.he.ui.endT = 'מזל טוב! כל הנרות דולקים';
+window.SEV_CONTENT.en.ui.endT = 'Congratulations! All the candles are lit';

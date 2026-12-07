@@ -50,16 +50,25 @@
   }
 
   /* ---------- between rounds: next stage or repeat ---------- */
+  let partyT = [];
+  function celebrate() {   // the end of the game: fireworks of confetti from all sides, a fanfare and a buzz
+    partyT.forEach(clearTimeout); partyT = [];
+    const W = innerWidth, H = innerHeight;
+    [[.5, .3], [.2, .45], [.8, .45], [.35, .2], [.65, .2], [.5, .5], [.15, .25], [.85, .25], [.5, .15], [.3, .5], [.7, .5]].forEach(([x, y], i) => {
+      partyT.push(setTimeout(() => { if ($('between').hidden) return; FX.confetti(W * x, H * y, 80); if (i % 3 === 0) { SND.ac() && SND.SFX.match(); } }, i * 420));
+    });
+    SND.buzz && SND.buzz([40, 50, 40, 50, 120]);
+  }
   function showBetween(c) { // {st, canAct, wait}
     const S = L().stages, last = c.st >= S.length - 1, brep = $('brep');
     $('bt').textContent = t(c.end ? 'endT' : 'betweenT');
     const tr = $('track'); tr.textContent = '';
     S.forEach((_, i) => { if (i) { const l = document.createElement('span'); l.className = 'ln'; tr.append(l); } const n = document.createElement('span'); n.className = 'nd' + (i < c.st ? ' done' : i === c.st ? ' cur' : ''); n.textContent = i + 1; tr.append(n); });
-    $('bc').textContent = c.end ? t('hudLine', { r: 8 }) : t('roundOf', { n: Math.min(c.rd || 1, 5) }) + ' · ' + S[c.st].name; tr.hidden = !!c.end;
+    $('bc').textContent = c.end ? t('hudLine', { r: 8 }) : t('roundOf', { n: Math.min(c.rd || 1, 5) }) + ' · ' + S[c.st].name; tr.hidden = !!c.end; $('bc').hidden = !!c.end;
     if (c.end) {
       $('bp').textContent = t('endText'); $('bp').hidden = false; $('bnext').hidden = true; brep.textContent = t('newGame'); brep.dataset.end = '1';
       $('bacts').hidden = false; $('bwait').hidden = true;
-      const was = !$('between').hidden; $('between').hidden = false; if (!was) FX.confetti(innerWidth / 2, innerHeight * .3, 90); return;
+      const was = !$('between').hidden; $('between').hidden = false; if (!was) celebrate(); return;
     }
     delete brep.dataset.end;
     $('bp').textContent = last ? t('betweenLast') : ''; $('bp').hidden = !last;
